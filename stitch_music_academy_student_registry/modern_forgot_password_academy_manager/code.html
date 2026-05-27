@@ -1,0 +1,214 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Forgot Password - MelodyFlow Academy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#001e2e",
+                      "inverse-on-surface": "#fceee7",
+                      "surface-dim": "#e5d8d0",
+                      "secondary-container": "#fdd1b3",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "primary-container": "#a96731",
+                      "tertiary-fixed": "#c8e6ff",
+                      "on-primary-container": "#0c0300",
+                      "primary-fixed": "#ffdcc5",
+                      "surface-container-highest": "#ede0d9",
+                      "inverse-primary": "#ffb781",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#ede0d9",
+                      "outline-variant": "#d8c2b5",
+                      "on-secondary-fixed": "#2c1604",
+                      "surface-container": "#f9ebe4",
+                      "on-background": "#211a16",
+                      "surface-container-high": "#f3e6de",
+                      "on-error-container": "#93000a",
+                      "background": "#fff8f5",
+                      "tertiary-fixed-dim": "#92cdf7",
+                      "on-tertiary-container": "#00060c",
+                      "on-primary-fixed": "#301400",
+                      "surface": "#fff8f5",
+                      "primary": "#8b4f1b",
+                      "surface-bright": "#fff8f5",
+                      "on-surface-variant": "#53443a",
+                      "on-primary-fixed-variant": "#6f3803",
+                      "on-surface": "#211a16",
+                      "on-secondary-fixed-variant": "#5e402a",
+                      "tertiary": "#206489",
+                      "on-tertiary-fixed-variant": "#004c6d",
+                      "secondary-fixed-dim": "#e8bea0",
+                      "secondary": "#78583f",
+                      "tertiary-container": "#3f7da3",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#ffdcc4",
+                      "surface-tint": "#8c4f1b",
+                      "surface-container-low": "#fff1e9",
+                      "primary-fixed-dim": "#ffb781",
+                      "on-secondary-container": "#795840",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#362f2a",
+                      "outline": "#857468"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "margin": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Lexend"
+                      ],
+                      "body-lg": [
+                              "Lexend"
+                      ],
+                      "label-md": [
+                              "Lexend"
+                      ],
+                      "body-md": [
+                              "Lexend"
+                      ],
+                      "headline-md": [
+                              "Lexend"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.5px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex items-center justify-center relative overflow-hidden">
+<!-- Full Bleed Background Image -->
+<div class="absolute inset-0 z-0">
+<img alt="A beautifully crafted grand piano sits in a sunlit music conservatory. The rich mahogany wood of the instrument gleams warmly under natural light streaming through tall windows. The setting evokes a sense of timeless musical craftsmanship and organic professionalism. The mood is calm, focused, and grounded, fitting a premium academy environment. Soft shadows and a naturalistic color palette of warm browns and earthy tones dominate the scene." class="w-full h-full object-cover object-center filter blur-sm brightness-50" data-alt="A beautifully crafted grand piano sits in a sunlit music conservatory. The rich mahogany wood of the instrument gleams warmly under natural light streaming through tall windows. The setting evokes a sense of timeless musical craftsmanship and organic professionalism. The mood is calm, focused, and grounded, fitting a premium academy environment. Soft shadows and a naturalistic color palette of warm browns and earthy tones dominate the scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9-4F948BnLB8w4kD2sf-lGMBkH3TsqeRcaoPcT6XP2xqpMfL7LcMkC0p83ziMrRaZ5NxiA55KjBkow-k0O92LnpsL3SZm6ZIOPo6BGTz3BSMSArWIEcfCfWODdrZaf5-hxl3SIYNFFHm0_h3OBBlyaR3fZscVna_FUzJU6PYJOFY9u-3fkfDIfswXFi93hZgObzYmoPSfiLBObLFAooYsa_H5o293YYbVeC-a9n4PS-figFRbpASeJdozM5zmoY8oi8uaXObNqvj-">
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/80"></div>
+</div>
+<!-- Glassmorphic Login Card -->
+<div class="relative z-10 w-full max-w-md p-md sm:p-lg md:p-xl mx-4">
+<div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-8 sm:p-10 flex flex-col justify-center">
+<!-- Header -->
+<div class="mb-xl text-center">
+<div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-white/10 border border-white/20 text-white mb-md mx-auto shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined" style="font-size: 32px;">auto_stories</span>
+</div>
+<p class="font-label-md text-label-md text-primary-fixed tracking-wider uppercase mb-2">Earth &amp; Timber</p>
+<h1 class="font-headline-lg text-headline-lg text-white mb-xs drop-shadow-sm">Reset Your Password</h1>
+<p class="font-body-md text-body-md text-white/80">
+                    Enter your email address and we'll send you a link to get back into your account.
+                </p>
+</div>
+<!-- Form -->
+<form action="#" class="space-y-6" id="resetForm" method="POST">
+<div>
+<label class="block font-label-md text-label-md text-white/90 mb-2" for="email">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/60">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 border border-white/20 rounded-xl bg-white/5 text-white placeholder-white/40 focus:ring-primary-fixed focus:border-primary-fixed font-body-md text-body-md transition-all backdrop-blur-sm outline-none" id="email" name="email" placeholder="name@example.com" required="" type="email">
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full flex items-center justify-center gap-xs py-3 px-4 border border-transparent rounded-full shadow-lg font-label-md text-label-md text-white bg-primary hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-transparent transition-all tracking-wide" type="submit">
+                    Send Reset Link
+                    <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</form>
+<!-- Footer Link -->
+<div class="mt-8 text-center pt-6 border-t border-white/10">
+<a class="font-label-md text-label-md text-primary-fixed hover:text-white flex items-center justify-center gap-xs transition-colors group" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                    Return to Login
+                </a>
+</div>
+</div>
+</div>
+<!-- Interactive Script (Simulate Form Submission) -->
+<script>
+        document.getElementById('resetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span> Sending...';
+            btn.disabled = true;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span> Link Sent';
+                btn.classList.remove('bg-primary', 'hover:bg-primary-container');
+                btn.classList.add('bg-tertiary', 'hover:bg-tertiary-container');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-80', 'cursor-not-allowed', 'bg-tertiary', 'hover:bg-tertiary-container');
+                    btn.classList.add('bg-primary', 'hover:bg-primary-container');
+                    this.reset();
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Thank You - Virtuoso Academy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "primary-container": "#a96731",
+                "background": "#fff8f5",
+                "on-surface-variant": "#53443a",
+                "tertiary": "#206489",
+                "primary-fixed-dim": "#ffb781",
+                "inverse-on-surface": "#fceee7",
+                "surface-bright": "#fff8f5",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#f3e6de",
+                "surface-variant": "#ede0d9",
+                "tertiary-fixed": "#c8e6ff",
+                "secondary-container": "#fdd1b3",
+                "primary-fixed": "#ffdcc5",
+                "on-background": "#211a16",
+                "secondary": "#78583f",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#001e2e",
+                "on-surface": "#211a16",
+                "surface-container-low": "#fff1e9",
+                "on-secondary-container": "#795840",
+                "on-primary-fixed-variant": "#6f3803",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#ffdcc4",
+                "surface-tint": "#8c4f1b",
+                "outline": "#857468",
+                "on-secondary-fixed-variant": "#5e402a",
+                "on-primary": "#ffffff",
+                "secondary-fixed-dim": "#e8bea0",
+                "surface-container-highest": "#ede0d9",
+                "primary": "#8b4f1b",
+                "on-tertiary-container": "#00060c",
+                "surface-dim": "#e5d8d0",
+                "on-secondary": "#ffffff",
+                "on-primary-container": "#0c0300",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed-variant": "#004c6d",
+                "inverse-surface": "#362f2a",
+                "surface": "#fff8f5",
+                "on-primary-fixed": "#301400",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#92cdf7",
+                "on-secondary-fixed": "#2c1604",
+                "surface-container": "#f9ebe4",
+                "outline-variant": "#d8c2b5",
+                "inverse-primary": "#ffb781",
+                "tertiary-container": "#3f7da3",
+                "error": "#ba1a1a"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "xl": "32px",
+                "margin": "24px",
+                "base": "8px",
+                "xs": "4px",
+                "sm": "8px",
+                "lg": "24px",
+                "gutter": "16px",
+                "md": "16px",
+                "margin-desktop": "80px",
+                "margin-mobile": "20px"
+        },
+        "fontFamily": {
+                "headline-md": [
+                        "Lexend"
+                ],
+                "body-lg": [
+                        "Lexend"
+                ],
+                "body-md": [
+                        "Lexend"
+                ],
+                "label-md": [
+                        "Lexend"
+                ],
+                "headline-lg": [
+                        "Lexend"
+                ]
+        },
+        "fontSize": {
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.5px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .stave-divider {
+            height: 10px;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 1px,
+                rgba(133, 116, 104, 0.2) 1px,
+                rgba(133, 116, 104, 0.2) 2px
+            );
+            background-size: 100% 10px;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-24 font-body-lg">
+<!-- TopNavBar component logic suppressed due to transactional nature of page -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile md:px-margin-desktop py-16">
+<!-- Main Confirmation Card -->
+<div class="max-w-[800px] w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-sm relative overflow-hidden flex flex-col md:flex-row">
+<!-- Left Side: Decorative Visual -->
+<div class="md:w-1/3 bg-surface-container flex items-center justify-center p-8 relative hidden md:flex border-r border-outline-variant/30" data-alt="A close up, elegant shot of the curved scroll and tuning pegs of a classical wooden violin. The lighting is soft and warm, highlighting the rich tones of the varnished wood against a subtly blurred, minimal background. The mood is sophisticated and academic, fitting the 'Modern Conservatory' aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBD2qLRGXikaqp4_ATEORRnqX16r_ImPjwqphStw0Ix6z3reFz7pUPFxbR7cFT8zMJjvny0HC2BMsWRgBdBGjYmZrR73XQqTUDvfGHMvvHxQlrioWOZuKLR9UGPcM0pqsn7QG14vxRkuSWK-zfnXVcwb3-N4KEMg72nDVytAB4pwK833kar5KyPIWfbs2yHOBIlya-SbyTeEFyL3ExTDKDsuplBpmFIJmHuSlclQHKtWngu4hFFmAQ5nqs5M7PtA1CEpNTchpmZgOSa'); background-size: cover; background-position: center;">
+<!-- Overlay to ensure brand consistency -->
+<div class="absolute inset-0 bg-surface-container/70 backdrop-blur-sm mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-highest to-transparent opacity-80"></div>
+<span class="material-symbols-outlined text-[120px] text-secondary/40 z-10 font-light" style="font-variation-settings: 'wght' 200;">
+                    music_note
+                </span>
+</div>
+<!-- Right Side: Content Canvas -->
+<div class="md:w-2/3 p-8 md:p-16 flex flex-col justify-center relative">
+<!-- Gold Accent Line -->
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-secondary hidden md:block"></div>
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-secondary md:hidden block"></div>
+<div class="mb-8">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6 inline-block" data-weight="fill" style="font-variation-settings: 'FILL' 1;">
+                        check_circle
+                    </span>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">
+                        Thank You for Joining Virtuoso Academy
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Your registration has been successfully submitted. Our admissions team will review your details and contact you within 2-3 business days.
+                    </p>
+</div>
+<div class="stave-divider opacity-50"></div>
+<div class="mb-10">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-6">Next Steps</h2>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center border border-outline-variant/50 shrink-0">
+<span class="material-symbols-outlined text-secondary text-sm">mail</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Check your email for a confirmation receipt.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center border border-outline-variant/50 shrink-0">
+<span class="material-symbols-outlined text-secondary text-sm">calendar_today</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Prepare for your placement interview.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center border border-outline-variant/50 shrink-0">
+<span class="material-symbols-outlined text-secondary text-sm">theater_comedy</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Browse our upcoming performances.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 mt-auto">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded hover:bg-inverse-surface transition-colors duration-300">
+                        Return to Home
+                    </button>
+<button class="bg-transparent border border-secondary text-secondary font-label-md text-label-md px-8 py-3 rounded hover:bg-surface transition-colors duration-300">
+                        Contact Support
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer component logic suppressed due to transactional nature of page -->
+</body></html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Academy Manager - Students</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#78583f",
+                        "inverse-surface": "#362f2a",
+                        "surface-dim": "#e5d8d0",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#e8bea0",
+                        "on-secondary-container": "#795840",
+                        "inverse-on-surface": "#fceee7",
+                        "surface-bright": "#fff8f5",
+                        "surface-variant": "#ede0d9",
+                        "on-secondary-fixed": "#2c1604",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#001e2e",
+                        "on-primary-fixed-variant": "#6f3803",
+                        "on-surface": "#211a16",
+                        "tertiary-container": "#3f7da3",
+                        "primary-fixed-dim": "#ffb781",
+                        "surface-container-low": "#fff1e9",
+                        "primary-fixed": "#ffdcc5",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#5e402a",
+                        "primary-container": "#a96731",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#ede0d9",
+                        "primary": "#8b4f1b",
+                        "tertiary": "#206489",
+                        "on-primary-fixed": "#301400",
+                        "secondary-fixed": "#ffdcc4",
+                        "on-background": "#211a16",
+                        "on-surface-variant": "#53443a",
+                        "surface-tint": "#8c4f1b",
+                        "outline-variant": "#d8c2b5",
+                        "on-tertiary-container": "#00060c",
+                        "tertiary-fixed": "#c8e6ff",
+                        "inverse-primary": "#ffb781",
+                        "outline": "#857468",
+                        "surface-container-high": "#f3e6de",
+                        "on-primary-container": "#0c0300",
+                        "surface": "#fff8f5",
+                        "background": "#fff8f5",
+                        "surface-container": "#f9ebe4",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "tertiary-fixed-dim": "#92cdf7",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#fdd1b3",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "margin": "24px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Lexend"],
+                        "body-lg": ["Lexend"],
+                        "headline-md": ["Lexend"],
+                        "headline-lg": ["Lexend"],
+                        "label-md": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (injected by nav.js) -->
+<div id="app-sidebar"></div>
+<!-- Main Content Area -->
+<main class="md:pl-64 pt-6 min-h-screen">
+<div class="p-gutter md:p-margin max-w-7xl mx-auto space-y-lg">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Student Directory</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm">Manage enrollments, track progress, and oversee student accounts.</p>
+</div>
+<a href="register.html" class="bg-primary hover:bg-surface-tint text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md transition-colors shadow-sm flex items-center justify-center gap-sm self-start md:self-auto">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    New Student
+                </a>
+</header>
+<!-- Quick Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md md:gap-lg mb-xl">
+<!-- Stat Card 1 -->
+<div class="bg-surface rounded-xl p-md md:p-lg border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-secondary-container text-on-secondary-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<span class="font-label-md text-label-md text-tertiary bg-tertiary-container/20 px-2 py-1 rounded-full">+12% this month</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xs">Total Students</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface" data-stat="total-students">—</h2>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface rounded-xl p-md md:p-lg border border-outline-variant shadow-sm flex flex-col justify-between relative overflow-hidden">
+<!-- Subtle background pattern for visual interest -->
+<div class="absolute -right-4 -top-4 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div class="p-2 bg-error-container text-on-error-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+<span class="font-label-md text-label-md text-error bg-error-container/50 px-2 py-1 rounded-full">3 Overdue</span>
+</div>
+<div class="relative z-10">
+<p class="font-body-md text-body-md text-on-surface-variant mb-xs">Pending Invoices</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface" data-stat="pending-invoices">—</h2>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface rounded-xl p-md md:p-lg border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-tertiary-container text-on-tertiary-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-2 py-1 rounded-full">Fall Semester</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xs">Active Courses</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface" data-stat="active-courses">—</h2>
+</div>
+</div>
+</section>
+<!-- Main Layout: Table + Sidebar -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-start">
+<!-- Student Directory Table (Spans 2 columns on large screens) -->
+<div class="lg:col-span-2 bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header Actions -->
+<div class="p-md border-b border-outline-variant flex flex-col sm:flex-row justify-between items-center gap-md bg-surface-container-low">
+<div class="relative w-full sm:max-w-xs">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="search">search</span>
+</div>
+<input id="student-search" class="block w-full pl-10 pr-3 py-2 border border-outline-variant rounded-lg leading-5 bg-surface placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md transition-colors" placeholder="Search students..." type="text">
+</div>
+<div class="flex gap-sm w-full sm:w-auto items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="filter_list">filter_list</span>
+<select id="student-status-filter" class="px-4 py-2 border border-outline-variant rounded-lg bg-surface text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant focus:outline-none focus:ring-1 focus:ring-primary transition-colors flex-1 sm:flex-none">
+<option value="">All statuses</option>
+<option value="active">Enrolled</option>
+<option value="inactive">Inactive</option>
+<option value="graduated">Graduated</option>
+</select>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-lowest font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+<th class="p-md font-medium">Student</th>
+<th class="p-md font-medium">Instrument</th>
+<th class="p-md font-medium">Registration Date</th>
+<th class="p-md font-medium">Status</th>
+<th class="p-md font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="students-tbody" class="divide-y divide-outline-variant font-body-md text-body-md">
+<tr><td colspan="5" class="p-md text-center text-on-surface-variant">Loading students…</td></tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination (counter always shown; page controls only when needed, populated by dashboard.js) -->
+<div class="p-md border-t border-outline-variant bg-surface flex items-center justify-between">
+<span id="students-counter" class="font-body-md text-body-md text-on-surface-variant">—</span>
+<div id="students-pagination" class="flex gap-xs hidden"></div>
+</div>
+</div>
+<!-- Invoicing Sidebar Widget -->
+<aside class="lg:col-span-1 space-y-md">
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm p-md md:p-lg flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Quick Invoicing</h3>
+<button aria-label="Settings" class="text-primary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">Draft new bills or review recent transactions.</p>
+<a href="invoices.html" class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary py-3 px-4 rounded-lg font-label-md text-label-md transition-colors shadow-sm flex items-center justify-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-[18px]" data-icon="receipt_long">receipt_long</span>
+                            Generate Invoice
+                        </a>
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Recent Activity</h4>
+<ul id="recent-activity" class="space-y-sm">
+<li class="text-on-surface-variant text-sm">Loading…</li>
+</ul>
+<a class="mt-auto pt-md font-label-md text-label-md text-primary hover:underline text-center w-full block" href="invoices.html">View all transactions</a>
+</div><div class="bg-surface rounded-xl border border-outline-variant shadow-sm p-md md:p-lg flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Reminders</h3>
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</div>
+<ul id="reminders-list" class="space-y-sm">
+<li class="text-on-surface-variant text-sm">Loading…</li>
+</ul>
+<a class="mt-4 font-label-md text-label-md text-primary hover:underline text-center w-full block" href="notifications.html">View all notifications</a>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js" data-guard></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/pages/dashboard.js"></script>
+</body></html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Virtuoso Academy - Student Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "primary-container": "#a96731",
+                "background": "#fff8f5",
+                "on-surface-variant": "#53443a",
+                "tertiary": "#206489",
+                "primary-fixed-dim": "#ffb781",
+                "inverse-on-surface": "#fceee7",
+                "surface-bright": "#fff8f5",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#f3e6de",
+                "surface-variant": "#ede0d9",
+                "tertiary-fixed": "#c8e6ff",
+                "secondary-container": "#fdd1b3",
+                "primary-fixed": "#ffdcc5",
+                "on-background": "#211a16",
+                "secondary": "#78583f",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#001e2e",
+                "on-surface": "#211a16",
+                "surface-container-low": "#fff1e9",
+                "on-secondary-container": "#795840",
+                "on-primary-fixed-variant": "#6f3803",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#ffdcc4",
+                "surface-tint": "#8c4f1b",
+                "outline": "#857468",
+                "on-secondary-fixed-variant": "#5e402a",
+                "on-primary": "#ffffff",
+                "secondary-fixed-dim": "#e8bea0",
+                "surface-container-highest": "#ede0d9",
+                "primary": "#8b4f1b",
+                "on-tertiary-container": "#00060c",
+                "surface-dim": "#e5d8d0",
+                "on-secondary": "#ffffff",
+                "on-primary-container": "#0c0300",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed-variant": "#004c6d",
+                "inverse-surface": "#362f2a",
+                "surface": "#fff8f5",
+                "on-primary-fixed": "#301400",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#92cdf7",
+                "on-secondary-fixed": "#2c1604",
+                "surface-container": "#f9ebe4",
+                "outline-variant": "#d8c2b5",
+                "inverse-primary": "#ffb781",
+                "tertiary-container": "#3f7da3",
+                "error": "#ba1a1a"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "xl": "32px",
+                "margin": "24px",
+                "base": "8px",
+                "xs": "4px",
+                "sm": "8px",
+                "lg": "24px",
+                "gutter": "16px",
+                "md": "16px",
+                "container-max": "1280px",
+                "margin-desktop": "80px",
+                "margin-mobile": "20px"
+        },
+        "fontFamily": {
+                "headline-md": [
+                        "Lexend"
+                ],
+                "body-lg": [
+                        "Lexend"
+                ],
+                "body-md": [
+                        "Lexend"
+                ],
+                "label-md": [
+                        "Lexend"
+                ],
+                "headline-lg": [
+                        "Lexend"
+                ]
+        },
+        "fontSize": {
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.5px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .stave-divider {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 2rem 0;
+            opacity: 0.2;
+        }
+        .stave-line {
+            height: 1px;
+            background-color: var(--color-primary, #000);
+            width: 100%;
+        }
+        .input-musical {
+            border: none;
+            border-bottom: 1px solid var(--color-outline-variant, #d8c2b5);
+            background: transparent;
+            padding: 0.5rem 0;
+            transition: border-color 0.3s ease;
+            width: 100%;
+            border-radius: 0;
+        }
+        .input-musical:focus {
+            outline: none;
+            border-bottom-color: var(--color-secondary, #78583f);
+            box-shadow: none;
+        }
+        .input-musical::placeholder {
+            color: var(--color-on-surface-variant, #53443a);
+            opacity: 0.5;
+        }
+        
+        .step-hidden {
+            display: none;
+        }
+        .step-active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<script>
+        function initWizard() {
+            let currentStep = 1;
+            const totalSteps = 4;
+            
+            function updateUI() {
+                // Update forms
+                for(let i=1; i<=totalSteps; i++) {
+                    const stepEl = document.getElementById('step-' + i);
+                    if(stepEl) {
+                        if(i === currentStep) {
+                            stepEl.classList.remove('step-hidden');
+                            stepEl.classList.add('step-active');
+                        } else {
+                            stepEl.classList.remove('step-active');
+                            stepEl.classList.add('step-hidden');
+                        }
+                    }
+                    
+                    // Update indicator
+                    const indicator = document.getElementById('indicator-' + i);
+                    const line = document.getElementById('line-' + i);
+                    
+                    if(indicator) {
+                        if(i < currentStep) {
+                            indicator.className = "w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md";
+                            indicator.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+                        } else if(i === currentStep) {
+                            indicator.className = "w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md ring-4 ring-secondary/20";
+                            indicator.innerHTML = i;
+                        } else {
+                            indicator.className = "w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label-md border border-outline-variant";
+                            indicator.innerHTML = i;
+                        }
+                    }
+                    
+                    if(line) {
+                        if(i < currentStep) {
+                            line.className = "h-[2px] flex-1 bg-primary transition-colors duration-300";
+                        } else {
+                            line.className = "h-[2px] flex-1 bg-surface-variant transition-colors duration-300";
+                        }
+                    }
+                }
+            }
+            
+            window.nextStep = function() {
+                if(currentStep < totalSteps) {
+                    currentStep++;
+                    updateUI();
+                }
+            }
+            
+            window.prevStep = function() {
+                if(currentStep > 1) {
+                    currentStep--;
+                    updateUI();
+                }
+            }
+            
+            updateUI();
+        }
+        
+        document.addEventListener('DOMContentLoaded', initWizard);
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-secondary/20 selection:text-primary">
+<!-- TopNavBar: Suppressed because this is a transactional flow (Registration) -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section class="relative w-full h-[409px] md:h-[512px] flex items-center justify-center overflow-hidden bg-primary-container">
+<div class="absolute inset-0 z-0">
+<img alt="Elegant grand piano in a sunlit modern conservatory" class="w-full h-full object-cover opacity-60 mix-blend-multiply" data-alt="A cinematic, high-resolution shot of a glossy black grand piano in a sun-drenched, minimalist music conservatory space. The room features tall windows letting in natural light, casting soft shadows on pristine ivory floors. The aesthetic is 'Classical Modernism', combining elite heritage with contemporary spaciousness. Warm wood accents and deep charcoal tones ground the composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCr2pXkXOaS9-4Q8E5qLol-jLklycQ1qNrQqb7gFwMPJu8sNWtLl1p-Ld74CiBokRxDvMfPIXcgjKSvQiRq3h99zv550s_wd9ZZM4_-ikk-WMiwvM6pEbxolCmboZ3ioCmr7UyyGgmGNhTiVUlCS_5XDdZmiukSFkSv2sF7qG1UCB7WPnGLRv79W8RgF0yDeQMyJ-Zhtwe7M_wlMkhsc-T8agc8QeDTmhIS4FUpjRd2tV81AvawXpoQ5pEcUwTlksMrzCi2BMZBJbp">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent z-10"></div>
+<div class="relative z-20 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mt-16">
+<h1 class="font-headline-lg text-headline-lg md:text-[64px] md:leading-[72px] text-on-primary-container mb-4 drop-shadow-sm">Student Registration</h1>
+<p class="font-body-lg text-body-lg text-on-primary-container/80 max-w-2xl mx-auto">Begin your journey toward musical excellence at Virtuoso Academy.</p>
+</div>
+</section>
+<!-- Registration Form Section -->
+<section class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-24 relative z-30 -mt-20 md:-mt-32">
+<div class="bg-surface-container-lowest shadow-[0_20px_40px_-15px_rgba(0,0,0,0.04)] border border-outline-variant/30 rounded-lg p-8 md:p-16">
+<!-- Wizard Progress Indicator -->
+<div class="mb-12 flex items-center justify-between px-4">
+<div class="flex items-center gap-2 flex-1 relative z-10">
+<div class="flex flex-col items-center gap-2">
+<div id="indicator-1">1</div>
+<span class="font-label-md text-on-surface-variant absolute -bottom-6 whitespace-nowrap hidden sm:block">Personal</span>
+</div>
+<div class="flex-1 px-2"><div id="line-1"></div></div>
+<div class="flex flex-col items-center gap-2">
+<div id="indicator-2">2</div>
+<span class="font-label-md text-on-surface-variant absolute -bottom-6 whitespace-nowrap hidden sm:block">Course</span>
+</div>
+<div class="flex-1 px-2"><div id="line-2"></div></div>
+<div class="flex flex-col items-center gap-2">
+<div id="indicator-3">3</div>
+<span class="font-label-md text-on-surface-variant absolute -bottom-6 whitespace-nowrap hidden sm:block">Inspiration</span>
+</div>
+<div class="flex-1 px-2"><div id="line-3"></div></div>
+<div class="flex flex-col items-center gap-2">
+<div id="indicator-4">4</div>
+<span class="font-label-md text-on-surface-variant absolute -bottom-6 whitespace-nowrap hidden sm:block">Terms</span>
+</div>
+</div>
+</div>
+<form action="#" class="space-y-8" method="POST" onsubmit="event.preventDefault();">
+<!-- Step 1: Personal Details -->
+<div class="step-active" id="step-1">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-secondary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<h2 class="font-headline-md text-headline-md text-primary">Personal Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="firstName">First Name</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="firstName" name="firstName" required="" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="lastName">Last Name</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="lastName" name="lastName" required="" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="dob">Date of Birth</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="dob" name="dob" required="" type="date">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="email">Email Address</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="email" name="email" required="" type="email">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="phone">Phone Number</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="phone" name="phone" required="" type="tel">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="aadhar">Aadhar Card Number</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="aadhar" name="aadhar" placeholder="XXXX-XXXX-XXXX" required="" type="text">
+</div>
+<!-- Emergency Contact Info moved to Step 1 for consolidation -->
+<div class="col-span-1 md:col-span-2 mt-4 pt-4 border-t border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md text-primary/80 mb-6 text-[20px]">Emergency Contact</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+<div class="space-y-2 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="emergencyName">Contact Name</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="emergencyName" name="emergencyName" required="" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="emergencyRelation">Relationship</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="emergencyRelation" name="emergencyRelation" required="" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="emergencyPhone">Phone Number</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="emergencyPhone" name="emergencyPhone" required="" type="tel">
+</div>
+</div>
+</div>
+</div>
+<div class="pt-12 flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-300 flex items-center gap-2" onclick="nextStep()" type="button">
+                                Next Step
+                                <span class="material-symbols-outlined" style="font-size: 1.2em;">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Step 2: Course Selection -->
+<div class="step-hidden" id="step-2">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-secondary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">music_note</span>
+<h2 class="font-headline-md text-headline-md text-primary">Course Selection</h2>
+</div>
+<div class="space-y-8">
+<div class="grid grid-cols-1 gap-6">
+<!-- Course Option 1 -->
+<label class="relative flex cursor-pointer rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm focus:outline-none has-[:checked]:border-secondary has-[:checked]:ring-1 has-[:checked]:ring-secondary hover:bg-surface-container-low transition-colors">
+<input class="sr-only" name="course" type="radio" value="classical-piano">
+<div class="flex flex-1">
+<div class="flex flex-col">
+<span class="block text-body-lg font-headline-md text-primary">Classical Piano Mastery</span>
+<span class="mt-1 flex items-center text-body-md text-on-surface-variant">Focus on technique, repertoire, and performance of classical works.</span>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-secondary-container/30 px-2.5 py-0.5 text-label-md font-label-md text-on-secondary-container">Weekly 1-on-1</span>
+<span class="inline-flex items-center rounded-full bg-secondary-container/30 px-2.5 py-0.5 text-label-md font-label-md text-on-secondary-container">Theory Classes</span>
+<span class="inline-flex items-center rounded-full bg-secondary-container/30 px-2.5 py-0.5 text-label-md font-label-md text-on-secondary-container">Recitals</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary ml-4 self-start hidden has-[:checked]:block" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</label>
+<!-- Course Option 2 -->
+<label class="relative flex cursor-pointer rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm focus:outline-none has-[:checked]:border-secondary has-[:checked]:ring-1 has-[:checked]:ring-secondary hover:bg-surface-container-low transition-colors">
+<input class="sr-only" name="course" type="radio" value="strings-ensemble">
+<div class="flex flex-1">
+<div class="flex flex-col">
+<span class="block text-body-lg font-headline-md text-primary">Strings &amp; Ensemble</span>
+<span class="mt-1 flex items-center text-body-md text-on-surface-variant">Violin, Viola, or Cello instruction with chamber music opportunities.</span>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-secondary-container/30 px-2.5 py-0.5 text-label-md font-label-md text-on-secondary-container">Orchestra Practice</span>
+<span class="inline-flex items-center rounded-full bg-secondary-container/30 px-2.5 py-0.5 text-label-md font-label-md text-on-secondary-container">Chamber Groups</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary ml-4 self-start hidden has-[:checked]:block" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</label>
+<!-- Course Option 3 -->
+<label class="relative flex cursor-pointer rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm focus:outline-none has-[:checked]:border-secondary has-[:checked]:ring-1 has-[:checked]:ring-secondary hover:bg-surface-container-low transition-colors">
+<input class="sr-only" name="course" type="radio" value="vocal-arts">
+<div class="flex flex-1">
+<div class="flex flex-col">
+<span class="block text-body-lg font-headline-md text-primary">Vocal Arts Program</span>
+<span class="mt-1 flex items-center text-body-md text-on-surface-variant">Comprehensive vocal training spanning opera to contemporary styles.</span>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-secondary-container/30 px-2.5 py-0.5 text-label-md font-label-md text-on-secondary-container">Vocal Coaching</span>
+<span class="inline-flex items-center rounded-full bg-secondary-container/30 px-2.5 py-0.5 text-label-md font-label-md text-on-secondary-container">Choir</span>
+<span class="inline-flex items-center rounded-full bg-secondary-container/30 px-2.5 py-0.5 text-label-md font-label-md text-on-secondary-container">Diction</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary ml-4 self-start hidden has-[:checked]:block" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 mt-8 border-t border-outline-variant/30 pt-8">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="experience">Years of Experience</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="experience" max="50" min="0" name="experience" placeholder="e.g., 5" type="number">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="style">Preferred Style / Focus</label>
+<input class="input-musical font-body-md text-body-md text-on-surface" id="style" name="style" placeholder="e.g., Classical, Contemporary" type="text">
+</div>
+</div>
+</div>
+<div class="pt-12 flex justify-between">
+<button class="text-on-surface-variant font-label-md text-label-md px-6 py-4 hover:text-primary transition-colors flex items-center gap-2" onclick="prevStep()" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.2em;">arrow_back</span>
+                                Back
+                            </button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-300 flex items-center gap-2" onclick="nextStep()" type="button">
+                                Next Step
+                                <span class="material-symbols-outlined" style="font-size: 1.2em;">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Step 3: Inspiration -->
+<div class="step-hidden" id="step-3">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-secondary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h2 class="font-headline-md text-headline-md text-primary">Your Inspiration</h2>
+</div>
+<div class="space-y-6">
+<p class="font-body-md text-body-md text-on-surface-variant">We believe understanding our students' motivation helps us provide better guidance.</p>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-primary block" for="inspiration">What inspires you to learn music?</label>
+<textarea class="w-full border-b border-outline-variant bg-transparent py-4 font-body-md text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-0 resize-none min-h-[150px] placeholder:text-on-surface-variant/50" id="inspiration" name="inspiration" placeholder="Share your musical journey, goals, or the artists who inspire you..."></textarea>
+</div>
+</div>
+<div class="pt-12 flex justify-between">
+<button class="text-on-surface-variant font-label-md text-label-md px-6 py-4 hover:text-primary transition-colors flex items-center gap-2" onclick="prevStep()" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.2em;">arrow_back</span>
+                                Back
+                            </button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-300 flex items-center gap-2" onclick="nextStep()" type="button">
+                                Review Details
+                                <span class="material-symbols-outlined" style="font-size: 1.2em;">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Step 4: Final Step (Terms) -->
+<div class="step-hidden" id="step-4">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-secondary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<h2 class="font-headline-md text-headline-md text-primary">Terms and Conditions</h2>
+</div>
+<div class="space-y-8">
+<div class="h-[300px] overflow-y-auto bg-surface-container-low p-6 rounded border border-outline-variant/30 text-body-md font-body-md text-on-surface-variant space-y-4">
+<h4 class="font-headline-md text-lg text-primary">1. Enrollment and Tuition</h4>
+<p>By registering at Virtuoso Academy, the student agrees to adhere to the curriculum and schedule set forth by the faculty. Tuition must be paid in full prior to the commencement of the semester. Late payments may result in suspension of lessons.</p>
+<h4 class="font-headline-md text-lg text-primary mt-6">2. Attendance Policy</h4>
+<p>Students are expected to attend all scheduled lessons and ensemble rehearsals. Cancellations must be made at least 24 hours in advance to be eligible for a makeup lesson. Unexcused absences will not be made up.</p>
+<h4 class="font-headline-md text-lg text-primary mt-6">3. Practice Requirements</h4>
+<p>Regular practice is essential for musical development. Students agree to dedicate sufficient time between lessons to practice assigned materials. Instructors reserve the right to dismiss students who consistently fail to meet practice requirements.</p>
+<h4 class="font-headline-md text-lg text-primary mt-6">4. Use of Facilities</h4>
+<p>Practice rooms and instruments are available for enrolled students. Any damage to academy property must be reported immediately and may incur repair fees.</p>
+</div>
+<div class="flex items-start gap-3 mt-8">
+<div class="flex h-6 items-center">
+<input class="h-5 w-5 rounded border-outline-variant text-secondary focus:ring-secondary cursor-pointer" id="agree" name="agree" required="" type="checkbox">
+</div>
+<label class="font-body-md text-body-md text-on-surface cursor-pointer select-none" for="agree">
+                                I have read and agree to the Terms and Conditions of Virtuoso Academy.
+                            </label>
+</div>
+</div>
+<div class="pt-12 flex justify-between border-t border-outline-variant/30 mt-8">
+<button class="text-on-surface-variant font-label-md text-label-md px-6 py-4 hover:text-primary transition-colors flex items-center gap-2" onclick="prevStep()" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.2em;">arrow_back</span>
+                                Back
+                            </button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-300 flex items-center gap-2" type="submit">
+                                Submit Registration
+                                <span class="material-symbols-outlined" style="font-size: 1.2em;">check_circle</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer: Rendered as requested in JSON -->
+<footer class="bg-primary-container text-on-primary-container w-full bottom-0 border-t border-secondary w-full px-margin-desktop py-16 flex flex-col items-center gap-8">
+<div class="font-headline-md text-headline-md text-on-primary-container mb-4">Virtuoso Academy</div>
+<nav class="flex flex-wrap justify-center gap-8">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Contact Us</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Faculty Portal</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Alumni</a>
+</nav>
+<div class="font-body-md text-body-md text-on-primary-container/60 mt-8">
+            © 2024 Virtuoso Conservatory of Music. All rights reserved.
+        </div>
+</footer>
+</body></html>

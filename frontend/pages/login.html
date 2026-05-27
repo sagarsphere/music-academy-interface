@@ -1,0 +1,161 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Academy Manager - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#fff1e9",
+                        "primary-container": "#a96731",
+                        "primary": "#8b4f1b",
+                        "outline": "#857468",
+                        "surface-dim": "#e5d8d0",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#0c0300",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "inverse-on-surface": "#fceee7",
+                        "on-error-container": "#93000a",
+                        "secondary": "#78583f",
+                        "on-tertiary-container": "#00060c",
+                        "on-secondary-fixed": "#2c1604",
+                        "on-secondary-container": "#795840",
+                        "surface-container-high": "#f3e6de",
+                        "primary-fixed-dim": "#ffb781",
+                        "outline-variant": "#d8c2b5",
+                        "surface-variant": "#ede0d9",
+                        "primary-fixed": "#ffdcc5",
+                        "on-primary-fixed": "#301400",
+                        "tertiary-fixed": "#c8e6ff",
+                        "on-surface": "#211a16",
+                        "secondary-fixed-dim": "#e8bea0",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#ede0d9",
+                        "surface": "#fff8f5",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb781",
+                        "on-tertiary-fixed": "#001e2e",
+                        "tertiary-container": "#3f7da3",
+                        "tertiary": "#206489",
+                        "secondary-container": "#fdd1b3",
+                        "on-background": "#211a16",
+                        "surface-bright": "#fff8f5",
+                        "surface-container": "#f9ebe4",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#92cdf7",
+                        "secondary-fixed": "#ffdcc4",
+                        "inverse-surface": "#362f2a",
+                        "background": "#fff8f5",
+                        "surface-tint": "#8c4f1b",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#6f3803",
+                        "on-surface-variant": "#53443a",
+                        "on-secondary-fixed-variant": "#5e402a",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "margin": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "16px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Lexend"],
+                        "body-md": ["Lexend"],
+                        "headline-lg": ["Lexend"],
+                        "body-lg": ["Lexend"],
+                        "label-md": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex items-center justify-center relative overflow-hidden">
+<!-- Full Bleed Background Image -->
+<div class="absolute inset-0 z-0">
+<img alt="A beautifully crafted grand piano sits in a sunlit music conservatory. The rich mahogany wood of the instrument gleams warmly under natural light streaming through tall windows. The setting evokes a sense of timeless musical craftsmanship and organic professionalism. The mood is calm, focused, and grounded, fitting a premium academy environment. Soft shadows and a naturalistic color palette of warm browns and earthy tones dominate the scene." class="w-full h-full object-cover object-center filter blur-sm brightness-50" data-alt="A beautifully crafted grand piano sits in a sunlit music conservatory. The rich mahogany wood of the instrument gleams warmly under natural light streaming through tall windows. The setting evokes a sense of timeless musical craftsmanship and organic professionalism. The mood is calm, focused, and grounded, fitting a premium academy environment. Soft shadows and a naturalistic color palette of warm browns and earthy tones dominate the scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9-4F948BnLB8w4kD2sf-lGMBkH3TsqeRcaoPcT6XP2xqpMfL7LcMkC0p83ziMrRaZ5NxiA55KjBkow-k0O92LnpsL3SZm6ZIOPo6BGTz3BSMSArWIEcfCfWODdrZaf5-hxl3SIYNFFHm0_h3OBBlyaR3fZscVna_FUzJU6PYJOFY9u-3fkfDIfswXFi93hZgObzYmoPSfiLBObLFAooYsa_H5o293YYbVeC-a9n4PS-figFRbpASeJdozM5zmoY8oi8uaXObNqvj-">
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/80"></div>
+</div>
+<!-- Glassmorphic Login Card -->
+<div class="relative z-10 w-full max-w-md p-md sm:p-lg md:p-xl mx-4">
+<div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-8 sm:p-10 flex flex-col justify-center">
+<div class="mb-xl text-center">
+<div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-white/10 border border-white/20 text-white mb-md mx-auto shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined" style="font-size: 32px;">auto_stories</span>
+</div>
+<p class="font-label-md text-label-md text-primary-fixed tracking-wider uppercase mb-2">Earth &amp; Timber</p>
+<h1 class="font-headline-lg text-headline-lg text-white mb-xs drop-shadow-sm">Welcome Back</h1>
+<p class="font-body-md text-body-md text-white/80">Sign in to Academy Manager</p>
+</div>
+<form id="login-form" class="space-y-6">
+<div id="login-error" class="hidden text-sm text-red-300 bg-red-900/40 border border-red-500/40 px-3 py-2 rounded-lg"></div>
+<div>
+<label class="block font-label-md text-label-md text-white/90 mb-2" for="email">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/60">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 border border-white/20 rounded-xl bg-white/5 text-white placeholder-white/40 focus:ring-primary-fixed focus:border-primary-fixed font-body-md text-body-md transition-all backdrop-blur-sm outline-none" id="email" name="email" placeholder="admin@earthandtimber.com" required="" type="email">
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block font-label-md text-label-md text-white/90" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary-fixed hover:text-white transition-colors drop-shadow-sm" href="forgot-password.html">Forgot Password?</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/60">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 border border-white/20 rounded-xl bg-white/5 text-white placeholder-white/40 focus:ring-primary-fixed focus:border-primary-fixed font-body-md text-body-md transition-all backdrop-blur-sm outline-none" id="password" name="password" placeholder="••••••••" required="" type="password">
+</div>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary focus:ring-primary-fixed border-white/30 rounded bg-white/10" id="remember-me" name="remember-me" type="checkbox">
+<label class="ml-3 block font-body-md text-body-md text-white/80" for="remember-me">
+                    Remember Me
+                </label>
+</div>
+<div class="pt-2">
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-lg font-label-md text-label-md text-white bg-primary hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-transparent transition-all tracking-wide" type="submit">
+                    Sign In
+                </button>
+</div>
+</form>
+<div class="mt-8 text-center pt-6 border-t border-white/10">
+<p class="font-body-md text-body-md text-white/70">
+                Need access? <a class="text-primary-fixed hover:text-white hover:underline font-medium transition-colors" href="#">Contact Administrator</a>
+</p>
+</div>
+</div>
+</div>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/pages/login.js"></script>
+</body></html>

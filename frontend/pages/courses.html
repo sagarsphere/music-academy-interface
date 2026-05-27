@@ -1,0 +1,329 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Course Edit - Earth &amp; Timber Academy Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb781",
+                        "inverse-on-surface": "#fceee7",
+                        "error": "#ba1a1a",
+                        "on-background": "#211a16",
+                        "surface-variant": "#ede0d9",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#211a16",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "on-primary-fixed": "#301400",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#fff8f5",
+                        "on-tertiary-fixed": "#001e2e",
+                        "secondary-container": "#fdd1b3",
+                        "primary": "#8b4f1b",
+                        "outline": "#857468",
+                        "tertiary": "#206489",
+                        "surface-bright": "#fff8f5",
+                        "tertiary-container": "#3f7da3",
+                        "on-secondary-container": "#795840",
+                        "on-tertiary-container": "#00060c",
+                        "on-primary-container": "#0c0300",
+                        "inverse-surface": "#362f2a",
+                        "surface-dim": "#e5d8d0",
+                        "surface-container": "#f9ebe4",
+                        "secondary": "#78583f",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#fff1e9",
+                        "secondary-fixed": "#ffdcc4",
+                        "inverse-primary": "#ffb781",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#8c4f1b",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#d8c2b5",
+                        "surface-container-high": "#f3e6de",
+                        "on-surface-variant": "#53443a",
+                        "background": "#fff8f5",
+                        "surface-container-highest": "#ede0d9",
+                        "on-secondary-fixed-variant": "#5e402a",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#a96731",
+                        "on-secondary-fixed": "#2c1604",
+                        "tertiary-fixed": "#c8e6ff",
+                        "secondary-fixed-dim": "#e8bea0",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#6f3803",
+                        "primary-fixed": "#ffdcc5",
+                        "tertiary-fixed-dim": "#92cdf7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Lexend"],
+                        "label-md": ["Lexend"],
+                        "body-md": ["Lexend"],
+                        "headline-lg": ["Lexend"],
+                        "body-lg": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar (injected by nav.js) -->
+<div id="app-sidebar"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] bg-surface/80 bg-surface/60 backdrop-blur-lg flex justify-between items-center h-16 px-lg z-10">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight md:hidden">E&amp;T Academy</h2>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight hidden md:block">Academy Portal</h2>
+</div>
+<div class="flex items-center gap-md flex-1 justify-end">
+<!-- Search -->
+<div class="relative hidden sm:block max-w-md w-full focus-within:ring-2 focus-within:ring-primary rounded-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="Search courses..." type="text">
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-xs">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-all rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-primary transition-all rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full ml-sm border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFlCzHJa7xHkDwiUbDHpoxCOz8SRCGqykEEYEWAjyX2M5FacJxTULvSIbus8gluQJ2g-5_z29VLUvHCYquzOelXjG9SjDLlsPh8oBZfA3kjw0QDLRZBLayiPXxo-_pNQU1I81zOzlenj3_inU57fd15SwvaOlIAoI1YYJyUHYwIWyPBualbgEP4KxLEnV1idJ8K3NxZdl-pRwSFG7NGAAPKZOb2W0uvlK4LLqbJBzi5sf_zNJcZGD7tkZ6cDhJShRQj3_MUNGCeJGY">
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 mt-16 md:ml-64 p-margin overflow-y-auto">
+<!-- Header Section -->
+<div class="mb-xl flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Course Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Edit curriculum, update instructors, and manage schedules.</p>
+</div>
+</div>
+<div id="courses-container" class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Populated by courses.js -->
+<div class="lg:col-span-3 text-on-surface-variant">Loading courses…</div>
+</div>
+<div class="hidden" data-original-demo>
+<!-- Original demo kept for reference -->
+<div class="lg:col-span-1 flex flex-col gap-md">
+<!-- Course Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-sm relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="piano">piano</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background text-lg">Classical Piano</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Intermediate</p>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-md relative z-10">
+<span class="px-2 py-1 bg-surface-container-low rounded-full font-label-md text-label-md text-on-surface-variant border border-outline-variant">Tue/Thu</span>
+<span class="px-2 py-1 bg-surface-container-low rounded-full font-label-md text-label-md text-on-surface-variant border border-outline-variant">Dr. Aris Thorne</span>
+</div>
+</div>
+<!-- Course Card 2 (Active state) -->
+<div class="bg-primary-container/10 border-2 border-primary rounded-lg p-md shadow-sm relative overflow-hidden">
+<div class="flex justify-between items-start mb-sm relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined" data-icon="music_note" data-weight="fill" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary text-lg">Music Theory 101</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Beginner</p>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-md relative z-10">
+<span class="px-2 py-1 bg-surface-container rounded-full font-label-md text-label-md text-primary border border-primary/30">Mon/Wed/Fri</span>
+<span class="px-2 py-1 bg-surface-container rounded-full font-label-md text-label-md text-primary border border-primary/30">Prof. Lin</span>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-sm relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="sports_martial_arts">sports_martial_arts</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background text-lg">Woodworking Basics</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">All Levels</p>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-md relative z-10">
+<span class="px-2 py-1 bg-surface-container-low rounded-full font-label-md text-label-md text-on-surface-variant border border-outline-variant">Saturdays</span>
+<span class="px-2 py-1 bg-surface-container-low rounded-full font-label-md text-label-md text-on-surface-variant border border-outline-variant">Master Silas</span>
+</div>
+</div>
+</div>
+<!-- Edit Form (Right Side) -->
+<div class="lg:col-span-2">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-lg">
+<div class="flex items-center justify-between mb-lg border-b border-outline-variant pb-md">
+<h3 class="font-headline-md text-headline-md text-on-background flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="edit_square">edit_square</span>
+                            Edit Course: Music Theory 101
+                        </h3>
+<span class="px-3 py-1 bg-tertiary-container/20 text-tertiary rounded-full font-label-md text-label-md border border-tertiary/30">Status: Active</span>
+</div>
+<form class="space-y-lg">
+<!-- Basic Info Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Course Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" type="text" value="Music Theory 101">
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Department</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors appearance-none">
+<option>Music</option>
+<option>Crafts</option>
+<option>General</option>
+</select>
+</div>
+</div>
+<!-- Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Instructor</label>
+<div class="relative">
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors appearance-none pr-10">
+<option>Prof. Lin</option>
+<option>Dr. Aris Thorne</option>
+<option>Master Silas</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Course Fee (₹)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-body-md">₹</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg pl-8 pr-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" type="number" value="350">
+</div>
+</div>
+</div>
+<!-- Schedule Section -->
+<div class="space-y-sm bg-surface-container-low p-md rounded-lg border border-outline-variant/50">
+<h4 class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider mb-sm">Schedule</h4>
+<div class="flex flex-wrap gap-md">
+<label class="flex items-center gap-xs cursor-pointer">
+<input checked="" class="form-checkbox text-primary rounded focus:ring-primary border-outline-variant" type="checkbox">
+<span class="font-body-md text-body-md text-on-surface">Mon</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="form-checkbox text-primary rounded focus:ring-primary border-outline-variant" type="checkbox">
+<span class="font-body-md text-body-md text-on-surface">Tue</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input checked="" class="form-checkbox text-primary rounded focus:ring-primary border-outline-variant" type="checkbox">
+<span class="font-body-md text-body-md text-on-surface">Wed</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="form-checkbox text-primary rounded focus:ring-primary border-outline-variant" type="checkbox">
+<span class="font-body-md text-body-md text-on-surface">Thu</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input checked="" class="form-checkbox text-primary rounded focus:ring-primary border-outline-variant" type="checkbox">
+<span class="font-body-md text-body-md text-on-surface">Fri</span>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-md mt-sm">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">Start Time</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-sm py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" type="time" value="09:00">
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">End Time</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-sm py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" type="time" value="10:30">
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Course Description</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none" rows="4">An introduction to fundamental concepts of music theory, including scales, chords, rhythm, and basic composition techniques. Designed for beginners.</textarea>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-end gap-md pt-md border-t border-outline-variant">
+<button class="px-lg py-sm font-label-md text-label-md text-secondary border border-secondary rounded-lg hover:bg-secondary-container/20 transition-colors" type="button">
+                                Cancel
+                            </button>
+<button class="px-lg py-sm font-label-md text-label-md text-on-primary bg-primary rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all" type="submit">
+                                Save Changes
+                            </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container border-t border-outline-variant flex justify-around items-center h-16 z-20 pb-safe">
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-medium mt-1">Students</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-medium mt-1">Invoices</span>
+</a>
+<a class="flex flex-col items-center p-2 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="queue_music" data-weight="fill" style="font-variation-settings: 'FILL' 1;">queue_music</span>
+<span class="text-[10px] font-bold mt-1">Courses</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-medium mt-1">Settings</span>
+</a>
+</nav>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js" data-guard></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/pages/courses.js"></script>
+</body></html>

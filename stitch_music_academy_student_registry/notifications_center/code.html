@@ -1,0 +1,300 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Notifications - Earth &amp; Timber Academy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#ffb781",
+                        "inverse-on-surface": "#fceee7",
+                        "error": "#ba1a1a",
+                        "on-background": "#211a16",
+                        "surface-variant": "#ede0d9",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#211a16",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "on-primary-fixed": "#301400",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#fff8f5",
+                        "on-tertiary-fixed": "#001e2e",
+                        "secondary-container": "#fdd1b3",
+                        "primary": "#8b4f1b",
+                        "outline": "#857468",
+                        "tertiary": "#206489",
+                        "surface-bright": "#fff8f5",
+                        "tertiary-container": "#3f7da3",
+                        "on-secondary-container": "#795840",
+                        "on-tertiary-container": "#00060c",
+                        "on-primary-container": "#0c0300",
+                        "inverse-surface": "#362f2a",
+                        "surface-dim": "#e5d8d0",
+                        "surface-container": "#f9ebe4",
+                        "secondary": "#78583f",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#fff1e9",
+                        "secondary-fixed": "#ffdcc4",
+                        "inverse-primary": "#ffb781",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#8c4f1b",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#d8c2b5",
+                        "surface-container-high": "#f3e6de",
+                        "on-surface-variant": "#53443a",
+                        "background": "#fff8f5",
+                        "surface-container-highest": "#ede0d9",
+                        "on-secondary-fixed-variant": "#5e402a",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#a96731",
+                        "on-secondary-fixed": "#2c1604",
+                        "tertiary-fixed": "#c8e6ff",
+                        "secondary-fixed-dim": "#e8bea0",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#6f3803",
+                        "primary-fixed": "#ffdcc5",
+                        "tertiary-fixed-dim": "#92cdf7"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "sm": "8px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "base": "8px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Lexend"],
+                        "label-md": ["Lexend"],
+                        "body-md": ["Lexend"],
+                        "headline-lg": ["Lexend"],
+                        "body-lg": ["Lexend"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "500" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.5px", fontWeight: "500" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container bg-surface-container/80 backdrop-blur-md shadow-sm flex flex-col h-full py-lg px-md gap-md z-20">
+<div class="flex flex-col items-center gap-sm mb-lg">
+<div class="w-16 h-16 rounded-full bg-surface overflow-hidden flex items-center justify-center border border-outline-variant shadow-sm">
+<img alt="Earth &amp; Timber Academy Logo" class="w-full h-full object-cover" data-alt="A stylized, modern, and minimalist logo representing Earth and Timber. It features organic, intertwining shapes resembling a stylized tree and a grounding horizon line, set in warm earth tones of terracotta and deep wood brown. The design is clean, corporate, and conveys stability and natural growth, illuminated by soft, natural studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChKsX-tV1veEZ-2qD4ONZQYlaiF6mKUY0dPRBbjSkQWB3r7O5s3uw9pXA2WObKWXItaDzKms5-axd0YaayTMbQRU8jjR6tu85-FPstPxjWdMuklWp_KMz2qkKTG30M7wYU-9Pf_mxo_Px85B4vpY7m_iH5i5Qbxn1nMgRoHB7b_iL5RdVuXSwgUQrkSYRmVyG1oYOwXAFzUmxlZn1SfUC2Haq_obuUa2pXZ75cCAzWP3jAn_uYFeoTKX739hli79oZ-T6kDXcWzAzK">
+</div>
+<div class="text-center">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Earth &amp; Timber</h1>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Academy Management</p>
+</div>
+</div>
+<ul class="flex flex-col gap-xs flex-1">
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                    Students
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                    Invoices
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="queue_music">queue_music</span>
+                    Courses
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary font-bold border-r-4 border-primary bg-primary-container/20 hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" data-weight="fill" style="font-variation-settings: 'FILL' 1;">notifications</span>
+                    Notifications
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="mt-auto">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-full shadow-sm hover:bg-surface-tint transition-colors active:scale-95 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm">add</span>
+                Add New Record
+            </button>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] bg-surface/60 backdrop-blur-lg border-b border-outline-variant flex justify-between items-center h-16 px-lg z-10">
+<div class="flex items-center gap-lg w-1/2">
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">Academy Portal</h2>
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-primary rounded-full transition-shadow">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high border-none text-body-lg font-body-lg text-on-surface placeholder-on-surface-variant rounded-full py-xs pl-xl pr-md focus:ring-0 focus:outline-none" placeholder="Search..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden cursor-pointer border border-outline-variant hover:border-primary transition-colors ml-sm shadow-sm">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an academy administrator, a confident woman in her 40s wearing a smart-casual blazer. The lighting is soft and flattering, creating a warm and approachable aesthetic consistent with a modern corporate environment. The background is slightly blurred with subtle earthy tones, conveying stability and professional competence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwB5iiy6Omz3LaljVwiNxQo-J5MCH6DJPD9xb7ZzXHNyiJ9go0PoRyqEPzQuDtFgh4-AI-b9K22E6WL3CsQgn2SHZgM_rBfOuKgmyvQDF2rvn3bws6X-t6D3zqXp2fwS3WPdeMjNGtl9N6CbQYsfsY4RxaCJVulaIHY6OClI1jQmtePip-1-9vfzTkjZqMOr9N3Otngsnk9qPDCVA91z_X9gnCEzHSQciSINz-NzISs9STYdwKpYcUz0FJh1wnjryQ8wngDgU1Uedn">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 pt-20 px-xl pb-xl min-h-screen">
+<!-- Header Section -->
+<div class="flex items-end justify-between mb-lg border-b border-outline-variant/30 pb-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Notifications</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">You have 3 unread alerts.</p>
+</div>
+<div class="flex gap-md">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+                    Mark all as read
+                </button>
+<button class="font-label-md text-label-md text-error hover:text-on-error-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                    Clear all
+                </button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-sm mb-lg">
+<button class="px-md py-xs rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-transform active:scale-95">All Alerts</button>
+<button class="px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors active:scale-95">Unread</button>
+<button class="px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors active:scale-95">Important</button>
+<button class="px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors active:scale-95">System</button>
+</div>
+<!-- Notification Feed -->
+<div class="space-y-xl max-w-4xl">
+<!-- Group: Today -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-md ml-sm">Today</h3>
+<div class="space-y-sm">
+<!-- Unread Notification: New Student -->
+<div class="group relative flex gap-md p-md bg-surface border border-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-md text-[16px] leading-[24px] font-semibold text-on-surface truncate pr-md">New Student Registration Pending</h4>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">10:42 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Elias Thorne has submitted an application for the Advanced Woodworking masterclass. Please review the submitted portfolio and approve the enrollment.</p>
+</div>
+<div class="flex-shrink-0 flex items-start">
+<div class="w-3 h-3 rounded-full bg-primary mt-2"></div>
+</div>
+</div>
+<!-- Unread Notification: Meeting Reminder -->
+<div class="group relative flex gap-md p-md bg-surface border border-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary"></div>
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-md text-[16px] leading-[24px] font-semibold text-on-surface truncate pr-md">Instructor Sync: Curriculum Review</h4>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">08:00 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Reminder: Quarterly curriculum review meeting with lead instructors begins in 30 minutes in the Main Hall.</p>
+</div>
+<div class="flex-shrink-0 flex items-start">
+<div class="w-3 h-3 rounded-full bg-primary mt-2"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: Yesterday -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-md ml-sm">Yesterday</h3>
+<div class="space-y-sm">
+<!-- Read Notification: Fee Deadline -->
+<div class="group relative flex gap-md p-md bg-surface-container-lowest border border-surface-variant rounded-xl opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-md text-[16px] leading-[24px] font-medium text-on-surface truncate pr-md">Overdue Invoice Alert</h4>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Yesterday, 4:15 PM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Invoice #INV-2023-089 for Sarah Jenkins is now 5 days past due. An automated reminder has been sent to the student's primary email address.</p>
+</div>
+</div>
+<!-- Unread Notification: System Update -->
+<div class="group relative flex gap-md p-md bg-surface border border-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-tint"></div>
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="update">update</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-md text-[16px] leading-[24px] font-semibold text-on-surface truncate pr-md">System Maintenance Scheduled</h4>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Yesterday, 1:00 PM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">The portal will undergo scheduled maintenance this Sunday from 2:00 AM to 4:00 AM EST. Access may be temporarily disrupted.</p>
+</div>
+<div class="flex-shrink-0 flex items-start">
+<div class="w-3 h-3 rounded-full bg-primary mt-2"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: Older -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-md ml-sm">Earlier this week</h3>
+<div class="space-y-sm">
+<!-- Read Notification: Course Update -->
+<div class="group relative flex gap-md p-md bg-surface-container-lowest border border-surface-variant rounded-xl opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-md text-[16px] leading-[24px] font-medium text-on-surface truncate pr-md">Course Capacity Reached</h4>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Mon, 9:30 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">The "Intro to Sustainable Forestry" course has reached its maximum capacity of 25 students. Registration for this section is now closed.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

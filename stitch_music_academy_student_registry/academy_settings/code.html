@@ -1,0 +1,307 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Settings - Earth &amp; Timber</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb781",
+                        "inverse-on-surface": "#fceee7",
+                        "error": "#ba1a1a",
+                        "on-background": "#211a16",
+                        "surface-variant": "#ede0d9",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#211a16",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "on-primary-fixed": "#301400",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#fff8f5",
+                        "on-tertiary-fixed": "#001e2e",
+                        "secondary-container": "#fdd1b3",
+                        "primary": "#8b4f1b",
+                        "outline": "#857468",
+                        "tertiary": "#206489",
+                        "surface-bright": "#fff8f5",
+                        "tertiary-container": "#3f7da3",
+                        "on-secondary-container": "#795840",
+                        "on-tertiary-container": "#00060c",
+                        "on-primary-container": "#0c0300",
+                        "inverse-surface": "#362f2a",
+                        "surface-dim": "#e5d8d0",
+                        "surface-container": "#f9ebe4",
+                        "secondary": "#78583f",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#fff1e9",
+                        "secondary-fixed": "#ffdcc4",
+                        "inverse-primary": "#ffb781",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#8c4f1b",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#d8c2b5",
+                        "surface-container-high": "#f3e6de",
+                        "on-surface-variant": "#53443a",
+                        "background": "#fff8f5",
+                        "surface-container-highest": "#ede0d9",
+                        "on-secondary-fixed-variant": "#5e402a",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#a96731",
+                        "on-secondary-fixed": "#2c1604",
+                        "tertiary-fixed": "#c8e6ff",
+                        "secondary-fixed-dim": "#e8bea0",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#6f3803",
+                        "primary-fixed": "#ffdcc5",
+                        "tertiary-fixed-dim": "#92cdf7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Lexend"],
+                        "label-md": ["Lexend"],
+                        "body-md": ["Lexend"],
+                        "headline-lg": ["Lexend"],
+                        "body-lg": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; background-color: #fff8f5; color: #211a16; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Subtle scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d8c2b5; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #857468; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container shadow-sm h-screen w-64 fixed left-0 top-0 flex flex-col py-lg px-md gap-md z-40">
+<!-- Header -->
+<div class="flex items-center gap-sm px-sm mb-lg">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container">forest</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Earth &amp; Timber</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Academy Management</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Students</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-md text-body-md">Invoices</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">queue_music</span>
+<span class="font-body-md text-body-md">Courses</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-body-md text-body-md">Notifications</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary font-bold border-r-4 border-primary bg-primary-container/20 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined fill">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<button class="mt-auto bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-full shadow-sm hover:bg-primary-container hover:text-on-primary-container transition-colors w-full flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            Add New Record
+        </button>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-64 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-lg border-b border-outline-variant fixed top-0 right-0 w-[calc(100%-16rem)] z-30 flex justify-between items-center h-16 px-lg transition-all">
+<div class="flex items-center gap-md">
+<div class="relative focus-within:ring-2 focus-within:ring-primary rounded-full transition-all">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container-high border-none rounded-full py-xs pl-xl pr-md text-body-md font-body-md w-64 focus:outline-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant" placeholder="Search..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-all p-xs rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all p-xs rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest border border-outline-variant overflow-hidden ml-sm cursor-pointer hover:ring-2 hover:ring-primary transition-all">
+<img alt="Administrator Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxFZzrXTJvgGG4eoMN7RCzWBfZg8zNumvnIcy0bAiOYB-LUIP0R23TV9Mh83sVjMqUmzdoHn_n-u--Lr9bDXk4P2X-FsTrw1hCQ0cSbQeaTzSRsdRsXg7JGE4vzWNVeZ0z9dBHz7nbDYek4yx9I7f_k09Js5PIJkymvEQDdPgH0WNdua50QeTU1pYPz5Br2N-q0hvioMqtQijPdpcUuT25_2XribH9NX2BhtPwEHcF-0ZdbRmPPCW8WjqXpR0C5vlTfo1Am4VHvn00">
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto pt-24 pb-lg px-xl bg-background">
+<div class="max-w-5xl mx-auto">
+<!-- Page Header -->
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Manage your personal profile and academy preferences.</p>
+</div>
+<!-- Settings Layout: Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg items-start">
+<!-- Vertical Tabs Navigation -->
+<aside class="md:col-span-3 bg-surface-container-lowest rounded-lg border border-outline-variant p-sm shadow-sm sticky top-24">
+<nav class="flex flex-col gap-xs">
+<button class="flex items-center gap-sm px-md py-sm rounded-md bg-secondary-container/30 text-primary font-body-md text-body-md font-medium w-full text-left transition-colors">
+<span class="material-symbols-outlined text-[20px]">person</span>
+                                Profile Settings
+                            </button>
+<button class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body-md text-body-md font-medium w-full text-left transition-colors">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+                                Academy Preferences
+                            </button>
+<button class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body-md text-body-md font-medium w-full text-left transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+                                Notifications
+                            </button>
+<button class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body-md text-body-md font-medium w-full text-left transition-colors">
+<span class="material-symbols-outlined text-[20px]">shield_lock</span>
+                                Security
+                            </button>
+</nav>
+</aside>
+<!-- Settings Content Canvas -->
+<div class="md:col-span-9 flex flex-col gap-lg">
+<!-- Profile Settings Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+<div class="mb-md border-b border-outline-variant pb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Profile Settings</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Update your personal information and login details.</p>
+</div>
+<div class="flex flex-col gap-md">
+<!-- Avatar Upload -->
+<div class="flex items-center gap-md">
+<div class="relative group">
+<div class="w-20 h-20 rounded-full border-2 border-outline-variant overflow-hidden">
+<img alt="Administrator Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8_ZKK8g9tC_kRTgQ31CHR-JUjCPwTLh0orQNdZCgAOioVAlXkLOxMCh6Jz5PopvPzdALE-o4nKxlDsyhQ2fYjDfW3VEHHC7WXT0mHvc-LZw63dyvIlBXPz_k0Bj6Y14dUVrEE0L_qMDARVBrKUjnvtbvdiCgdnN3rt5nQQJZrK1ARYvujPf_TQjCs7llp41bf0-TmfDJR26ARos7z4FmDJGHIZNiVo3TbxJqktuhbNP6KDsYZTncSYv0tvOS2-wfNl69xNhFvGVM-">
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary rounded-full p-1 shadow-sm border border-surface-container-lowest hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<div>
+<button class="px-md py-xs bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-md hover:bg-surface-variant transition-colors">Change Photo</button>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">JPG, GIF or PNG. 1MB max.</p>
+</div>
+</div>
+<!-- Form Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">First Name</label>
+<input class="bg-surface border border-outline-variant rounded-md px-sm py-sm text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="text" value="Elias">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Last Name</label>
+<input class="bg-surface border border-outline-variant rounded-md px-sm py-sm text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="text" value="Woodward">
+</div>
+<div class="flex flex-col gap-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface font-medium">Email Address</label>
+<input class="bg-surface border border-outline-variant rounded-md px-sm py-sm text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="email" value="elias.woodward@earthandtimber.com">
+</div>
+</div>
+</div>
+</section>
+<!-- Academy Preferences Card (Bento Style) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+<div class="mb-md border-b border-outline-variant pb-sm flex justify-between items-center">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Academy Preferences</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Configure your institution's public-facing details.</p>
+</div>
+<span class="px-sm py-xs bg-tertiary-container/20 text-tertiary font-label-md text-label-md rounded-full">Public</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Branding Col -->
+<div class="flex flex-col gap-md bg-surface-container-lowest border border-outline-variant rounded-lg p-md">
+<h4 class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">Brand Identity</h4>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Academy Name</label>
+<input class="bg-surface border border-outline-variant rounded-md px-sm py-sm text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="text" value="Earth &amp; Timber Woodworking">
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface font-medium block mb-xs">Primary Color</label>
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary border border-outline"></div>
+<input class="bg-surface border border-outline-variant rounded-md px-sm py-xs text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all flex-1" readonly="" type="text" value="#8b4f1b">
+<button class="text-primary hover:bg-primary-container/20 p-xs rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contact Col -->
+<div class="flex flex-col gap-md bg-surface-container-lowest border border-outline-variant rounded-lg p-md">
+<h4 class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">Contact Info</h4>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Support Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">mail</span>
+<input class="bg-surface border border-outline-variant rounded-md pl-xl pr-sm py-sm w-full text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="email" value="support@earthandtimber.com">
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">call</span>
+<input class="bg-surface border border-outline-variant rounded-md pl-xl pr-sm py-sm w-full text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="tel" value="+1 (555) 123-4567">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Save Actions Sticky Bottom -->
+<div class="mt-md flex justify-end gap-md sticky bottom-lg bg-surface-container-lowest/90 backdrop-blur-sm p-sm rounded-lg border border-outline-variant shadow-sm z-10">
+<button class="px-lg py-sm rounded-md font-label-md text-label-md font-medium text-on-surface border border-outline-variant hover:bg-surface-variant transition-colors">Cancel</button>
+<button class="px-lg py-sm rounded-md font-label-md text-label-md font-medium bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                                Save Changes
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
