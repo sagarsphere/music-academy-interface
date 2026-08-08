@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('../db');
 const { authRequired } = require('../middleware/auth');
+const { generateEmiSchedule } = require('../emi');
 
 const router = express.Router();
 
@@ -26,6 +27,24 @@ router.post('/register', async (req, res, next) => {
            ON CONFLICT DO NOTHING`,
           [student.id, course_id]
         );
+
+        // Materialise the course's EMI fee plan into the invoice schedule, with
+        // due dates counted from the registration date. Idempotent per enrollment.
+        const courseRes = await client.query(
+          'SELECT emi_count, emi_amount_cents, emi_amounts FROM courses WHERE id = $1',
+          [course_id]
+        );
+        const course = courseRes.rows[0];
+        if (course) {
+          await generateEmiSchedule(client, {
+            studentId: student.id,
+            courseId: course_id,
+            regDate: student.registration_date,
+            emiCount: course.emi_count,
+            emiAmountCents: course.emi_amount_cents,
+            emiAmounts: course.emi_amounts,
+          });
+        }
       }
 
       // Notify all managers about the new registration

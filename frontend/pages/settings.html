@@ -1,9 +1,9 @@
 <!DOCTYPE html><html class="light" lang="en"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Settings - Earth &amp; Timber</title>
+<title>Settings - Seven Stones Studio</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <script id="tailwind-config">
@@ -110,9 +110,9 @@
 <!-- SideNavBar (injected by nav.js) -->
 <div id="app-sidebar"></div>
 <!-- Main Content Area -->
-<div class="flex-1 ml-64 flex flex-col h-screen overflow-hidden">
+<div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
 <!-- TopNavBar -->
-<header class="bg-surface/80 backdrop-blur-lg border-b border-outline-variant fixed top-0 right-0 w-[calc(100%-16rem)] z-30 flex justify-between items-center h-16 px-lg transition-all">
+<header class="hidden md:flex bg-surface/80 backdrop-blur-lg border-b border-outline-variant fixed top-0 right-0 w-[calc(100%-16rem)] z-30 justify-between items-center h-16 px-lg transition-all">
 <div class="flex items-center gap-md">
 <div class="relative focus-within:ring-2 focus-within:ring-primary rounded-full transition-all">
 <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
@@ -132,7 +132,7 @@
 </div>
 </header>
 <!-- Canvas -->
-<main class="flex-1 overflow-y-auto pt-24 pb-lg px-xl bg-background">
+<main class="flex-1 overflow-y-auto md:pt-24 pb-lg px-xl bg-background">
 <div class="max-w-5xl mx-auto">
 <!-- Page Header -->
 <div class="mb-lg">
@@ -148,7 +148,7 @@
 <span class="material-symbols-outlined text-[20px]">person</span>
                                 Profile Settings
                             </button>
-<button class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body-md text-body-md font-medium w-full text-left transition-colors">
+<button data-admin-only class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body-md text-body-md font-medium w-full text-left transition-colors">
 <span class="material-symbols-outlined text-[20px]">apartment</span>
                                 Academy Preferences
                             </button>
@@ -203,8 +203,25 @@
 </div>
 </div>
 </section>
-<!-- Academy Preferences Card (Bento Style) -->
+<!-- Dashboard Color Card (available to everyone) -->
 <section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+<div class="mb-md border-b border-outline-variant pb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Dashboard Color</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Choose your favourite accent colour. This applies to your dashboard only — every user has their own.</p>
+</div>
+<div class="flex flex-col gap-md">
+<div id="theme-swatches" class="flex flex-wrap gap-sm"></div>
+<div class="flex items-center gap-sm flex-wrap">
+<label class="font-label-md text-label-md text-on-surface font-medium">Custom</label>
+<input id="theme-color-input" type="color" class="w-10 h-10 rounded-md border border-outline-variant bg-surface cursor-pointer p-0" value="#8b4f1b">
+<input id="theme-color-hex" type="text" placeholder="#8b4f1b" maxlength="7" class="bg-surface border border-outline-variant rounded-md px-sm py-xs text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none w-28">
+<button type="button" id="theme-reset" class="ml-auto text-primary hover:bg-primary-container/20 px-md py-xs rounded-md font-label-md text-label-md font-medium transition-colors">Reset to default</button>
+</div>
+<input type="hidden" name="manager_theme_color" id="manager-theme-color">
+</div>
+</section>
+<!-- Academy Preferences Card (Bento Style) — admin only -->
+<section id="academy-section" data-admin-only class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
 <div class="mb-md border-b border-outline-variant pb-sm flex justify-between items-center">
 <div>
 <h3 class="font-headline-md text-headline-md text-on-surface">Academy Preferences</h3>
@@ -261,8 +278,8 @@
                             </button>
 </div>
 </form>
-<!-- Team / Managers Card -->
-<section class="md:col-span-9 md:col-start-4 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+<!-- Team / Managers Card — admin only -->
+<section id="team-section" data-admin-only class="md:col-span-9 md:col-start-4 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
 <div class="mb-md border-b border-outline-variant pb-sm">
 <h3 class="font-headline-md text-headline-md text-on-surface">Team &amp; Managers</h3>
 <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Create additional manager accounts that can sign in to this portal.</p>

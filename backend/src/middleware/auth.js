@@ -9,7 +9,7 @@ async function authRequired(req, res, next) {
   try {
     const payload = jwt.verify(token, config.jwtSecret);
     const { rows } = await db.query(
-      'SELECT id, email, full_name, phone FROM managers WHERE id = $1',
+      'SELECT id, email, full_name, phone, is_admin, theme_color FROM managers WHERE id = $1',
       [payload.sub]
     );
     if (!rows.length) return res.status(401).json({ error: 'Not authenticated' });
@@ -20,4 +20,12 @@ async function authRequired(req, res, next) {
   }
 }
 
-module.exports = { authRequired };
+// Must run after authRequired. Restricts a route to admin managers.
+function adminRequired(req, res, next) {
+  if (!req.user || !req.user.is_admin) {
+    return res.status(403).json({ error: 'Administrator access required' });
+  }
+  next();
+}
+
+module.exports = { authRequired, adminRequired };

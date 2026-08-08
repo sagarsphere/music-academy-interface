@@ -1,9 +1,9 @@
 <!DOCTYPE html><html class="light" lang="en"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Thank You - Virtuoso Academy</title>
+<title>Thank You - Seven Stones Studio</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <script id="tailwind-config">
@@ -139,6 +139,11 @@
   }
 </script>
 <style>
+        .btn-amber {
+            border:1px solid rgba(255,183,110,.35); color:#ffb781;
+            background:transparent; transition: background .25s, color .25s, border-color .25s;
+        }
+        .btn-amber:hover { background:#ffb781; color:#0e0602; border-color:#ffb781; }
         .stave-divider {
             height: 10px;
             background: repeating-linear-gradient(
@@ -153,8 +158,18 @@
         }
     </style>
 </head>
-<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-24 font-body-lg">
-<!-- TopNavBar component logic suppressed due to transactional nature of page -->
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-lg">
+<!-- Top Navbar -->
+<nav class="w-full top-0 sticky z-50" style="background:rgba(12,5,1,0.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,183,110,0.10);">
+<div class="flex justify-between items-center px-margin py-md max-w-7xl mx-auto">
+<div class="text-headline-md font-bold tracking-tight">
+<span style="font-family:'Playfair Display',serif;font-weight:400;color:#ffb781;">SEVEN STONES</span><span style="font-family:'Lato',sans-serif;font-weight:400;color:#ffd4a8;"> Studio</span>
+</div>
+<a href="../index.html" class="btn-amber inline-flex items-center justify-center px-lg py-sm rounded-full font-label-md text-label-md">
+                    Back to Home
+                </a>
+</div>
+</nav>
 <main class="flex-grow flex items-center justify-center px-margin-mobile md:px-margin-desktop py-16">
 <!-- Main Confirmation Card -->
 <div class="max-w-[800px] w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-sm relative overflow-hidden flex flex-col md:flex-row">
@@ -177,7 +192,7 @@
                         check_circle
                     </span>
 <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">
-                        Thank You for Joining Virtuoso Academy
+                        Thank You for Joining Seven Stones Studio
                     </h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant">
                         Your registration has been successfully submitted. Our admissions team will review your details and contact you within 2-3 business days.

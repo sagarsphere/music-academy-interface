@@ -8,7 +8,13 @@
     "start": "node src/server.js",
     "db:setup": "node scripts/run-sql.js db/schema.sql && node db/seed.js",
     "db:reset": "node scripts/run-sql.js db/reset.sql && npm run db:setup",
-    "create-admin": "node scripts/create-admin.js"
+    "create-admin": "node scripts/create-admin.js",
+    "db:migrate-courses": "node scripts/migrate-courses.js",
+    "db:migrate-admin": "node scripts/migrate-add-admin.js",
+    "db:migrate-emi": "node scripts/migrate-add-emi.js",
+    "db:migrate-emi-invoices": "node scripts/migrate-emi-invoices.js",
+    "db:migrate-variable-emi": "node scripts/migrate-variable-emi.js",
+    "db:migrate-theme": "node scripts/migrate-add-theme.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

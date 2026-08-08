@@ -40,4 +40,25 @@ router.patch('/:id/read', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+router.patch('/all/read', async (req, res, next) => {
+  try {
+    const { rowCount } = await db.query(
+      `UPDATE notifications SET read_at = NOW() WHERE manager_id = $1 AND read_at IS NULL`,
+      [req.user.id]
+    );
+    res.json({ updated: rowCount });
+  } catch (err) { next(err); }
+});
+
+router.delete('/all', async (req, res, next) => {
+  if (!req.user.is_admin) return res.status(403).json({ error: 'Admin access required' });
+  try {
+    const { rowCount } = await db.query(
+      `DELETE FROM notifications WHERE manager_id = $1`,
+      [req.user.id]
+    );
+    res.json({ deleted: rowCount });
+  } catch (err) { next(err); }
+});
+
 module.exports = router;

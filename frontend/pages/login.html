@@ -4,7 +4,7 @@
 <title>Academy Manager - Login</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -95,22 +95,41 @@
     </script>
 <style>
         body { font-family: 'Lexend', sans-serif; }
+        .btn-amber {
+            border:1px solid rgba(255,183,110,.35); color:#ffb781;
+            background:transparent; transition: background .25s, color .25s, border-color .25s;
+        }
+        .btn-amber:hover { background:#ffb781; color:#0e0602; border-color:#ffb781; }
     </style>
 </head>
-<body class="bg-black text-white min-h-screen flex items-center justify-center relative overflow-hidden">
+<body class="bg-black text-white min-h-screen flex flex-col relative overflow-hidden">
 <!-- Full Bleed Background Image -->
 <div class="absolute inset-0 z-0">
 <img alt="A beautifully crafted grand piano sits in a sunlit music conservatory. The rich mahogany wood of the instrument gleams warmly under natural light streaming through tall windows. The setting evokes a sense of timeless musical craftsmanship and organic professionalism. The mood is calm, focused, and grounded, fitting a premium academy environment. Soft shadows and a naturalistic color palette of warm browns and earthy tones dominate the scene." class="w-full h-full object-cover object-center filter blur-sm brightness-50" data-alt="A beautifully crafted grand piano sits in a sunlit music conservatory. The rich mahogany wood of the instrument gleams warmly under natural light streaming through tall windows. The setting evokes a sense of timeless musical craftsmanship and organic professionalism. The mood is calm, focused, and grounded, fitting a premium academy environment. Soft shadows and a naturalistic color palette of warm browns and earthy tones dominate the scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9-4F948BnLB8w4kD2sf-lGMBkH3TsqeRcaoPcT6XP2xqpMfL7LcMkC0p83ziMrRaZ5NxiA55KjBkow-k0O92LnpsL3SZm6ZIOPo6BGTz3BSMSArWIEcfCfWODdrZaf5-hxl3SIYNFFHm0_h3OBBlyaR3fZscVna_FUzJU6PYJOFY9u-3fkfDIfswXFi93hZgObzYmoPSfiLBObLFAooYsa_H5o293YYbVeC-a9n4PS-figFRbpASeJdozM5zmoY8oi8uaXObNqvj-">
 <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/80"></div>
 </div>
+<!-- Top Navbar -->
+<nav class="w-full top-0 sticky z-50" style="background:rgba(12,5,1,0.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,183,110,0.10);">
+<div class="flex justify-between items-center px-margin py-md max-w-7xl mx-auto">
+<div class="text-headline-md font-bold tracking-tight">
+<span style="font-family:'Playfair Display',serif;font-weight:400;color:#ffb781;">SEVEN STONES</span><span style="font-family:'Lato',sans-serif;font-weight:400;color:#ffd4a8;"> Studio</span>
+</div>
+<a href="../index.html" class="btn-amber inline-flex items-center justify-center px-lg py-sm rounded-full font-label-md text-label-md">
+                    Back to Home
+                </a>
+</div>
+</nav>
 <!-- Glassmorphic Login Card -->
-<div class="relative z-10 w-full max-w-md p-md sm:p-lg md:p-xl mx-4">
+<div class="relative z-10 flex-grow w-full flex items-center justify-center">
+<div class="w-full max-w-md p-md sm:p-lg md:p-xl mx-4">
 <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-8 sm:p-10 flex flex-col justify-center">
 <div class="mb-xl text-center">
 <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-white/10 border border-white/20 text-white mb-md mx-auto shadow-sm backdrop-blur-sm">
 <span class="material-symbols-outlined" style="font-size: 32px;">auto_stories</span>
 </div>
-<p class="font-label-md text-label-md text-primary-fixed tracking-wider uppercase mb-2">Earth &amp; Timber</p>
+<p class="text-primary-fixed mb-2">
+                <span style="font-family:'Playfair Display',serif;font-weight:400;font-size:1.1em;">SEVEN STONES</span><span style="font-family:'Lato',sans-serif;font-weight:400;font-size:1.1em;"> Studio</span>
+              </p>
 <h1 class="font-headline-lg text-headline-lg text-white mb-xs drop-shadow-sm">Welcome Back</h1>
 <p class="font-body-md text-body-md text-white/80">Sign in to Academy Manager</p>
 </div>
@@ -153,6 +172,7 @@
 <p class="font-body-md text-body-md text-white/70">
                 Need access? <a class="text-primary-fixed hover:text-white hover:underline font-medium transition-colors" href="#">Contact Administrator</a>
 </p>
+</div>
 </div>
 </div>
 </div>

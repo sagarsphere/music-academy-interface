@@ -5,7 +5,7 @@ const crypto = require('crypto');
 
 const db = require('../db');
 const config = require('../config');
-const { authRequired } = require('../middleware/auth');
+const { authRequired, adminRequired } = require('../middleware/auth');
 const { sendResetEmail } = require('../services/mailer');
 
 const router = express.Router();
@@ -26,7 +26,7 @@ router.post('/login', async (req, res, next) => {
     if (!email || !password) return res.status(400).json({ error: 'Email and password required' });
 
     const { rows } = await db.query(
-      'SELECT id, email, full_name, password_hash FROM managers WHERE email = $1',
+      'SELECT id, email, full_name, password_hash, is_admin, theme_color FROM managers WHERE email = $1',
       [email]
     );
     const manager = rows[0];
@@ -36,14 +36,20 @@ router.post('/login', async (req, res, next) => {
     if (!ok) return res.status(401).json({ error: 'Invalid credentials' });
 
     setAuthCookie(res, manager.id);
-    res.json({ manager: { id: manager.id, email: manager.email, full_name: manager.full_name } });
+    res.json({ manager: { id: manager.id, email: manager.email, full_name: manager.full_name, is_admin: manager.is_admin, theme_color: manager.theme_color } });
   } catch (err) {
     next(err);
   }
 });
 
 router.post('/logout', (req, res) => {
-  res.clearCookie('token');
+  // Must match the attributes used in setAuthCookie, or some browsers won't
+  // recognize this as the same cookie and will leave the original in place.
+  res.clearCookie('token', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: config.nodeEnv === 'production',
+  });
   res.json({ ok: true });
 });
 
@@ -51,8 +57,8 @@ router.get('/me', authRequired, (req, res) => {
   res.json({ manager: req.user });
 });
 
-// List managers (for the Settings team UI). Auth required.
-router.get('/managers', authRequired, async (req, res, next) => {
+// List managers (for the Settings team UI). Admin only.
+router.get('/managers', authRequired, adminRequired, async (req, res, next) => {
   try {
     const { rows } = await db.query(
       'SELECT id, email, full_name, created_at FROM managers ORDER BY created_at ASC'
@@ -63,8 +69,8 @@ router.get('/managers', authRequired, async (req, res, next) => {
   }
 });
 
-// Create a new manager. Auth required (only existing managers can add others).
-router.post('/managers', authRequired, async (req, res, next) => {
+// Create a new manager. Admin only.
+router.post('/managers', authRequired, adminRequired, async (req, res, next) => {
   try {
     const { email, full_name, password, phone } = req.body || {};
     if (!email || !full_name || !password) {

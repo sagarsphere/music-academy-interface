@@ -1,11 +1,11 @@
 <!DOCTYPE html><html class="light" lang="en"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Course Edit - Earth &amp; Timber Academy Portal</title>
+<title>Course Edit - Seven Stones Studio Academy Portal</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <script id="tailwind-config">
@@ -104,10 +104,9 @@
 <!-- SideNavBar (injected by nav.js) -->
 <div id="app-sidebar"></div>
 <!-- TopNavBar -->
-<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] bg-surface/80 bg-surface/60 backdrop-blur-lg flex justify-between items-center h-16 px-lg z-10">
+<header class="hidden md:flex fixed top-0 right-0 w-[calc(100%-16rem)] bg-surface/80 backdrop-blur-lg justify-between items-center h-16 px-lg z-10">
 <div class="flex items-center gap-md">
-<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight md:hidden">E&amp;T Academy</h2>
-<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight hidden md:block">Academy Portal</h2>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Academy Portal</h2>
 </div>
 <div class="flex items-center gap-md flex-1 justify-end">
 <!-- Search -->
@@ -128,7 +127,7 @@
 </div>
 </header>
 <!-- Main Content -->
-<main class="flex-1 mt-16 md:ml-64 p-margin overflow-y-auto">
+<main class="flex-1 md:mt-16 md:ml-64 p-margin overflow-y-auto">
 <!-- Header Section -->
 <div class="mb-xl flex flex-col sm:flex-row sm:items-end justify-between gap-md">
 <div>
@@ -303,25 +302,6 @@
 </div>
 </div>
 </main>
-<!-- Bottom Nav for Mobile -->
-<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container border-t border-outline-variant flex justify-around items-center h-16 z-20 pb-safe">
-<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
-<span class="material-symbols-outlined" data-icon="group">group</span>
-<span class="text-[10px] font-medium mt-1">Students</span>
-</a>
-<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
-<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
-<span class="text-[10px] font-medium mt-1">Invoices</span>
-</a>
-<a class="flex flex-col items-center p-2 text-primary" href="#">
-<span class="material-symbols-outlined" data-icon="queue_music" data-weight="fill" style="font-variation-settings: 'FILL' 1;">queue_music</span>
-<span class="text-[10px] font-bold mt-1">Courses</span>
-</a>
-<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
-<span class="text-[10px] font-medium mt-1">Settings</span>
-</a>
-</nav>
 <script src="../assets/js/api.js"></script>
 <script src="../assets/js/auth.js" data-guard></script>
 <script src="../assets/js/nav.js"></script>

@@ -11,30 +11,90 @@ function initials(name) {
   return name.split(/\s+/).map(s => s[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
 }
 
+function invoiceBadge(status) {
+  const base = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium';
+  if (status === 'paid')    return `<span class="${base} bg-surface-container-highest text-on-surface-variant">Paid</span>`;
+  if (status === 'overdue') return `<span class="${base} bg-error-container text-on-error-container">Overdue</span>`;
+  return `<span class="${base} bg-secondary-container text-on-secondary-container">Pending</span>`;
+}
+
 function renderStudents(students, total) {
   const tbody = document.getElementById('students-tbody');
   if (!students.length) {
     tbody.innerHTML = `<tr><td colspan="5" class="p-md text-center text-on-surface-variant">No students yet. <a href="register.html" class="text-primary underline">Register one</a>.</td></tr>`;
   } else {
     tbody.innerHTML = students.map(s => `
-      <tr class="hover:bg-surface-container-lowest transition-colors">
+      <tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer" data-student-id="${s.id}">
         <td class="p-md">
           <div class="flex items-center gap-md">
             <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">${escapeHtml(initials(s.full_name))}</div>
             <div>
               <p class="font-medium text-on-surface">${escapeHtml(s.full_name)}</p>
               <p class="text-on-surface-variant text-sm">${escapeHtml(s.email || '—')}</p>
+              ${s.outstanding_cents > 0 ? `<p class="text-error text-xs mt-0.5">${fmtMoney(s.outstanding_cents)} due</p>` : ''}
             </div>
           </div>
         </td>
         <td class="p-md text-on-surface">${escapeHtml(s.instrument || '—')}</td>
         <td class="p-md text-on-surface-variant">${fmtDate(s.registration_date)}</td>
         <td class="p-md">${statusBadge(s.status)}</td>
-        <td class="p-md text-right text-sm text-on-surface-variant">${s.outstanding_cents > 0 ? `<span class="text-error">${fmtMoney(s.outstanding_cents)} due</span>` : 'Paid up'}</td>
+        <td class="p-md text-right">
+          <button data-edit-student="${s.id}" class="inline-flex items-center gap-xs px-md py-xs rounded-lg font-label-md text-label-md text-primary border border-primary/40 hover:bg-primary-container/20 transition-colors">
+            <span class="material-symbols-outlined" style="font-size:16px;">edit</span>View / Edit</button>
+        </td>
       </tr>
     `).join('');
+
+    // The whole row opens the detail/edit modal (the button is the visual cue).
+    tbody.querySelectorAll('[data-student-id]').forEach(tr => {
+      tr.addEventListener('click', () => openStudentModal(tr.dataset.studentId));
+    });
   }
   document.getElementById('students-counter').textContent = `Showing ${students.length} of ${total} students`;
+}
+
+function setStudentMsg(msg, isError) {
+  const el = document.getElementById('student-status-msg');
+  if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+  el.textContent = msg;
+  el.className = 'text-sm px-3 py-2 rounded-lg ' + (isError ? 'bg-error-container text-on-error-container' : 'bg-tertiary-container/20 text-tertiary');
+}
+
+async function openStudentModal(id) {
+  const modal = document.getElementById('student-modal');
+  const form = document.getElementById('student-form');
+  form.dataset.studentId = id;
+  setStudentMsg('', false);
+  try {
+    const data = await api.get('/students/' + id);
+    const s = data.student;
+    form.full_name.value = s.full_name || '';
+    form.email.value = s.email || '';
+    form.phone.value = s.phone || '';
+    form.instrument.value = s.instrument || '';
+    form.guardian_name.value = s.guardian_name || '';
+    form.status.value = s.status || 'active';
+
+    document.getElementById('student-modal-sub').textContent = s.email || ('Student #' + id);
+    document.getElementById('student-reg-date').textContent = fmtDate(s.registration_date);
+    const courses = (data.courses || []).map(c => c.name).filter(Boolean);
+    document.getElementById('student-courses').textContent = courses.length ? courses.join(', ') : 'None';
+    const outstanding = (data.invoices || []).filter(i => i.status !== 'paid').reduce((a, i) => a + (i.amount_cents || 0), 0);
+    document.getElementById('student-outstanding').textContent = outstanding > 0 ? fmtMoney(outstanding) : 'Paid up';
+
+    const invWrap = document.getElementById('student-invoices');
+    invWrap.innerHTML = (data.invoices || []).length
+      ? data.invoices.map(i => `
+          <div class="flex justify-between items-center font-body-md text-body-md border border-outline-variant rounded-lg px-sm py-xs">
+            <span class="text-on-surface">${escapeHtml(i.invoice_number)} <span class="text-on-surface-variant">· ${fmtDate(i.due_date)}</span></span>
+            <span class="flex items-center gap-sm"><span class="text-on-surface">${fmtMoney(i.amount_cents)}</span>${invoiceBadge(i.status)}</span>
+          </div>`).join('')
+      : '<p class="text-on-surface-variant text-sm">No invoices.</p>';
+
+    modal.classList.remove('hidden');
+  } catch (err) {
+    alert(err.message);
+  }
 }
 
 const PAGE_SIZE = 10;
@@ -168,4 +228,40 @@ document.addEventListener('DOMContentLoaded', () => {
       loadStudents();
     });
   }
+
+  // --- Student details / edit modal ---
+  const modal = document.getElementById('student-modal');
+  const form = document.getElementById('student-form');
+  const closeStudentModal = () => modal.classList.add('hidden');
+
+  document.getElementById('student-modal-close').addEventListener('click', closeStudentModal);
+  document.getElementById('student-cancel').addEventListener('click', closeStudentModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeStudentModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeStudentModal(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = form.dataset.studentId;
+    const body = {
+      full_name: form.full_name.value.trim(),
+      email: form.email.value.trim() || null,
+      phone: form.phone.value.trim() || null,
+      instrument: form.instrument.value.trim() || null,
+      guardian_name: form.guardian_name.value.trim() || null,
+      status: form.status.value,
+    };
+    if (!body.full_name) { setStudentMsg('Full name is required.', true); return; }
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    try {
+      await api.patch('/students/' + id, body);
+      closeStudentModal();
+      await loadStudents();   // refresh the list with updated details
+      loadStats();            // status changes can affect pending/active counts
+    } catch (err) {
+      setStudentMsg(err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
 });

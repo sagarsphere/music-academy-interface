@@ -5,7 +5,7 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <script id="tailwind-config">
@@ -245,6 +245,78 @@
 </div>
 </div>
 </main>
+<!-- Student Details / Edit Modal -->
+<div id="student-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-md bg-on-background/50 backdrop-blur-sm">
+<div class="bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Student Details</h3>
+<p id="student-modal-sub" class="font-label-md text-label-md text-on-surface-variant">Review and update this student's information.</p>
+</div>
+<button type="button" id="student-modal-close" class="p-xs text-on-surface-variant hover:text-error rounded-full hover:bg-error-container/20 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form id="student-form" class="p-lg overflow-y-auto flex flex-col gap-lg">
+<div id="student-status-msg" class="hidden text-sm px-3 py-2 rounded-lg"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Full Name</label>
+<input name="full_name" required type="text" class="w-full p-sm rounded-lg border border-outline-variant text-on-surface font-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Status</label>
+<select name="status" class="w-full p-sm rounded-lg border border-outline-variant text-on-surface font-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+<option value="active">Enrolled</option>
+<option value="inactive">Inactive</option>
+<option value="graduated">Graduated</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Email</label>
+<input name="email" type="email" class="w-full p-sm rounded-lg border border-outline-variant text-on-surface font-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Phone</label>
+<input name="phone" type="tel" class="w-full p-sm rounded-lg border border-outline-variant text-on-surface font-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Instrument</label>
+<input name="instrument" type="text" class="w-full p-sm rounded-lg border border-outline-variant text-on-surface font-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Guardian Name</label>
+<input name="guardian_name" type="text" class="w-full p-sm rounded-lg border border-outline-variant text-on-surface font-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+</div>
+</div>
+<!-- Read-only summary -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md bg-surface-container-low rounded-lg p-md border border-outline-variant">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Registered</p>
+<p id="student-reg-date" class="font-body-md text-body-md text-on-surface">—</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Outstanding</p>
+<p id="student-outstanding" class="font-body-md text-body-md text-on-surface">—</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Courses</p>
+<p id="student-courses" class="font-body-md text-body-md text-on-surface">—</p>
+</div>
+</div>
+<!-- Invoices -->
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Invoices</p>
+<div id="student-invoices" class="flex flex-col gap-xs max-h-40 overflow-y-auto">—</div>
+</div>
+<div class="flex justify-end gap-md border-t border-outline-variant pt-md sticky bottom-0 bg-surface-container-lowest">
+<button type="button" id="student-cancel" class="px-lg py-sm rounded-lg font-label-md text-label-md font-medium text-on-surface border border-outline-variant hover:bg-surface-variant transition-colors">Cancel</button>
+<button type="submit" class="px-lg py-sm rounded-lg font-label-md text-label-md font-medium bg-primary text-on-primary hover:bg-primary-container shadow-sm transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">save</span>Save Changes</button>
+</div>
+</form>
+</div>
+</div>
 <script src="../assets/js/api.js"></script>
 <script src="../assets/js/auth.js" data-guard></script>
 <script src="../assets/js/nav.js"></script>

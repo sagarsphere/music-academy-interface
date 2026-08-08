@@ -1,11 +1,11 @@
 <!DOCTYPE html><html class="light" lang="en"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Earth &amp; Timber Music Academy</title>
-<!-- Google Fonts: Lexend -->
+<title>Seven Stones Studio Music Academy</title>
+<!-- Google Fonts: Lexend + Playfair Display -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
 <!-- Material Symbols -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
@@ -25,6 +25,19 @@
             -webkit-font-feature-settings: 'liga';
             -webkit-font-smoothing: antialiased;
         }
+        /* Tile hover */
+        .tile-card { transition: background .25s, border-color .25s, box-shadow .25s; }
+        .tile-card:hover { background:rgba(255,183,110,.10)!important; border-color:rgba(255,183,110,.42)!important; box-shadow:0 0 28px rgba(255,183,110,.07); }
+        .tile-card:hover .tile-icon { background:rgba(255,183,110,.88)!important; color:#120802!important; }
+        .tile-card:hover .tile-label { color:#ffb781!important; }
+        .tile-icon { transition: background .25s, color .25s; }
+        .tile-label { transition: color .25s; }
+        /* Navbar Staff Login button */
+        .btn-amber {
+            border:1px solid rgba(255,183,110,.35); color:#ffb781;
+            background:transparent; transition: background .25s, color .25s, border-color .25s;
+        }
+        .btn-amber:hover { background:#ffb781; color:#0e0602; border-color:#ffb781; }
     </style>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -117,101 +130,95 @@
         }
     </script>
 </head>
-<body class="bg-background text-on-background font-body-md text-body-md antialiased flex flex-col min-h-screen">
-<!-- TopNavBar Shared Component -->
-<nav class="w-full top-0 bg-surface dark:bg-on-background shadow-sm sticky z-50">
+<body class="font-body-md text-body-md antialiased flex flex-col min-h-screen" style="background:#0e0602;color:#fff;">
+<!-- Navbar -->
+<nav class="w-full top-0 sticky z-50" style="background:rgba(12,5,1,0.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,183,110,0.10);">
 <div class="flex justify-between items-center px-margin py-md max-w-7xl mx-auto">
-<div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim font-bold tracking-tight">
-                Earth &amp; Timber
-            </div>
-<ul class="hidden md:flex items-center gap-lg">
-<li class="font-body-lg text-body-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer active:opacity-80">
-                    Courses
-                </li>
-<li class="font-body-lg text-body-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer active:opacity-80">
-                    Instructors
-                </li>
-<li class="font-body-lg text-body-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer active:opacity-80">
-                    Facilities
-                </li>
-<li class="font-body-lg text-body-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer active:opacity-80">
-                    Programs
-                </li>
-</ul>
+<div class="text-headline-md font-bold tracking-tight">
+<span style="font-family:'Playfair Display',serif;font-weight:400;color:#ffb781;">SEVEN STONES</span><span style="font-family:'Lato',sans-serif;font-weight:400;color:#ffd4a8;"> Studio</span>
+</div>
 <div class="flex items-center gap-md">
-<a id="staff-login-link" href="pages/login.html" class="hidden md:inline-flex items-center justify-center px-lg py-sm rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all duration-300">
+<a id="staff-login-link" href="pages/login.html" class="btn-amber hidden md:inline-flex items-center justify-center px-lg py-sm rounded-full font-label-md text-label-md">
                     Staff Login
                 </a>
-<button class="md:hidden text-on-surface-variant">
+<button class="md:hidden" style="color:rgba(255,183,110,.65);">
 <span class="material-symbols-outlined" data-icon="menu">menu</span>
 </button>
 </div>
 </div>
 </nav>
-<main class="flex-grow flex flex-col items-center justify-center bg-surface py-xl px-margin">
-<div class="max-w-4xl mx-auto w-full flex flex-col items-center my-16">
-<div class="text-center mb-16">
-<h1 class="font-headline-lg text-headline-lg text-on-background mb-sm">Welcome to Earth &amp; Timber</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">Select a service below to get started.</p>
+<!-- Hero -->
+<section class="relative z-10 text-center pt-28 pb-16 px-margin">
+<div class="max-w-4xl mx-auto">
+<p class="font-label-md text-label-md uppercase tracking-[0.28em] mb-5" style="color:rgba(255,183,110,0.50);">Student Registration &amp; Management Portal</p>
+<h1 class="mb-5 leading-tight">
+    <span class="block uppercase tracking-[0.28em] mb-3" style="color:rgba(255,255,255,0.45);font-size: 20px;">Welcome to</span>
+    <span class="block" style="font-size:clamp(2.8rem,6vw,4.4rem);font-weight:300;line-height:1.1;">
+        <span style="font-family:'Playfair Display',serif;font-weight:400;color:#ffb781;">SEVEN STONES</span><span style="font-family:'Lato',sans-serif;font-weight:400;color:#ffd4a8;"> Studio</span>
+    </span>
+</h1>
+<p class="font-body-lg text-body-lg" style="color:rgba(255,255,255,0.38);">Where music education meets seamless management.</p>
+<div class="flex flex-wrap justify-center gap-sm mt-8">
+<span class="px-md py-xs rounded-full text-[11px] uppercase tracking-widest font-medium" style="border:1px solid rgba(255,183,110,0.18);color:rgba(255,183,110,0.52);background:rgba(255,183,110,0.05);">♪ &nbsp;Student Enrolment</span>
+<span class="px-md py-xs rounded-full text-[11px] uppercase tracking-widest font-medium" style="border:1px solid rgba(255,183,110,0.18);color:rgba(255,183,110,0.52);background:rgba(255,183,110,0.05);">♪ &nbsp;Course Catalogue</span>
+<span class="px-md py-xs rounded-full text-[11px] uppercase tracking-widest font-medium" style="border:1px solid rgba(255,183,110,0.18);color:rgba(255,183,110,0.52);background:rgba(255,183,110,0.05);">♪ &nbsp;Academy Administration</span>
 </div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-md w-full max-w-3xl">
+</div>
+</section>
+<!-- Thin amber rule -->
+<div class="mx-auto w-40 h-px mb-12" style="background:linear-gradient(to right,transparent,rgba(255,183,110,0.28),transparent);"></div>
+<!-- Portal tiles -->
+<main class="flex-grow relative z-10 pb-20 px-margin">
+<div class="max-w-3xl mx-auto w-full flex flex-col items-center">
+<p class="font-label-md text-label-md uppercase tracking-[0.22em] mb-10" style="color:rgba(255,255,255,0.22);">Choose where to go</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md w-full">
 <!-- Tile 1 -->
-<a href="pages/register.html" class="flex flex-col items-center justify-center p-lg bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-sm hover:shadow-md hover:border-primary transition-all duration-300 group text-center aspect-square w-full">
-<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-md group-hover:bg-primary group-hover:text-on-primary text-primary transition-colors duration-300">
+<a href="pages/register.html" class="tile-card flex flex-col items-center justify-center p-lg rounded-2xl text-center aspect-square w-full" style="background:rgba(255,183,110,0.05);border:1px solid rgba(255,183,110,0.13);">
+<div class="tile-icon w-16 h-16 rounded-full flex items-center justify-center mb-md" style="background:rgba(255,183,110,0.11);color:#ffb781;">
 <span class="material-symbols-outlined text-[32px]" data-icon="person_add">person_add</span>
 </div>
-<span class="font-label-md text-label-md text-on-background group-hover:text-primary transition-colors">Register as Student</span>
+<span class="tile-label font-label-md text-label-md" style="color:rgba(255,255,255,0.68);">Register as Student</span>
 </a>
 <!-- Tile 2 -->
-<a id="manager-login-tile" href="pages/login.html" class="flex flex-col items-center justify-center p-lg bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-sm hover:shadow-md hover:border-primary transition-all duration-300 group text-center aspect-square w-full">
-<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-md group-hover:bg-primary group-hover:text-on-primary text-primary transition-colors duration-300">
+<a id="manager-login-tile" href="pages/login.html" class="tile-card flex flex-col items-center justify-center p-lg rounded-2xl text-center aspect-square w-full" style="background:rgba(255,183,110,0.05);border:1px solid rgba(255,183,110,0.13);">
+<div class="tile-icon w-16 h-16 rounded-full flex items-center justify-center mb-md" style="background:rgba(255,183,110,0.11);color:#ffb781;">
 <span class="material-symbols-outlined text-[32px]" data-icon="admin_panel_settings">admin_panel_settings</span>
 </div>
-<span id="manager-login-label" class="font-label-md text-label-md text-on-background group-hover:text-primary transition-colors">Academy Manager Login</span>
+<span id="manager-login-label" class="tile-label font-label-md text-label-md" style="color:rgba(255,255,255,0.68);">Academy Manager Login</span>
 </a>
 <!-- Tile 3 -->
-<a href="pages/login.html" class="flex flex-col items-center justify-center p-lg bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-sm hover:shadow-md hover:border-primary transition-all duration-300 group text-center aspect-square w-full">
-<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-md group-hover:bg-primary group-hover:text-on-primary text-primary transition-colors duration-300">
+<a href="https://academy.sevenstonestudio.com/#courses" class="tile-card flex flex-col items-center justify-center p-lg rounded-2xl text-center aspect-square w-full" style="background:rgba(255,183,110,0.05);border:1px solid rgba(255,183,110,0.13);">
+<div class="tile-icon w-16 h-16 rounded-full flex items-center justify-center mb-md" style="background:rgba(255,183,110,0.11);color:#ffb781;">
 <span class="material-symbols-outlined text-[32px]" data-icon="library_music">library_music</span>
 </div>
-<span class="font-label-md text-label-md text-on-background group-hover:text-primary transition-colors">Explore Courses</span>
+<span class="tile-label font-label-md text-label-md" style="color:rgba(255,255,255,0.68);">Explore Courses</span>
 </a>
 <!-- Tile 4 — Student Portal is not yet implemented -->
-<a href="#" onclick="event.preventDefault(); alert('Student Portal is coming soon.');" class="relative flex flex-col items-center justify-center p-lg bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-sm hover:shadow-md hover:border-primary transition-all duration-300 group text-center aspect-square w-full opacity-80">
-<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-md group-hover:bg-primary group-hover:text-on-primary text-primary transition-colors duration-300">
+<a href="#" onclick="event.preventDefault(); alert('Student Portal is coming soon.');" class="tile-card relative flex flex-col items-center justify-center p-lg rounded-2xl text-center aspect-square w-full" style="background:rgba(255,183,110,0.03);border:1px solid rgba(255,183,110,0.09);opacity:0.72;">
+<div class="tile-icon w-16 h-16 rounded-full flex items-center justify-center mb-md" style="background:rgba(255,183,110,0.09);color:#ffb781;">
 <span class="material-symbols-outlined text-[32px]" data-icon="school">school</span>
 </div>
-<span class="font-label-md text-label-md text-on-background group-hover:text-primary transition-colors">Student Portal</span>
-<span class="absolute top-2 right-2 text-[10px] uppercase tracking-wider bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">Soon</span>
+<span class="tile-label font-label-md text-label-md" style="color:rgba(255,255,255,0.55);">Student Portal</span>
+<span class="absolute top-2 right-2 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full" style="background:rgba(255,183,110,0.12);color:rgba(255,183,110,0.65);">Soon</span>
 </a>
 </div>
 </div>
 </main>
-<!-- Footer Shared Component -->
-<footer class="w-full bottom-0 bg-surface-container-low dark:bg-surface-dim border-t border-outline-variant dark:border-outline mt-auto">
+<!-- Footer -->
+<footer class="relative z-10 mt-auto" style="border-top:1px solid rgba(255,183,110,0.10);background:rgba(8,3,1,0.55);">
 <div class="flex flex-col md:flex-row justify-between items-center px-margin py-xl w-full max-w-7xl mx-auto gap-lg">
 <div class="flex flex-col items-center md:items-start gap-xs">
-<span class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed-dim font-medium">Earth &amp; Timber</span>
-<span class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
-                    © 2024 Earth &amp; Timber Music Academy. All rights reserved.
-                </span>
+<span class="font-medium">
+<span style="font-family:'Playfair Display',serif;font-weight:400;color:#ffb781;">SEVEN STONES</span><span style="font-family:'Lato',sans-serif;font-weight:400;color:#ffd4a8;"> Studio</span>
+</span>
+<span class="font-body-md text-body-md" style="color:rgba(255,255,255,0.28);">© 2024 Seven Stones Studio Music Academy. All rights reserved.</span>
 </div>
 <ul class="flex flex-wrap justify-center gap-x-lg gap-y-sm">
-<li class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 cursor-pointer">
-                    Privacy Policy
-                </li>
-<li class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 cursor-pointer">
-                    Terms of Service
-                </li>
-<li class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 cursor-pointer">
-                    Contact Us
-                </li>
-<li class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 cursor-pointer">
-                    Social Media
-                </li>
-<li class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 cursor-pointer">
-                    Careers
-                </li>
+<li class="font-body-md text-body-md cursor-pointer transition-colors duration-200" style="color:rgba(255,255,255,0.35);" onmouseover="this.style.color='#ffb781'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Privacy Policy</li>
+<li class="font-body-md text-body-md cursor-pointer transition-colors duration-200" style="color:rgba(255,255,255,0.35);" onmouseover="this.style.color='#ffb781'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Terms of Service</li>
+<li class="font-body-md text-body-md cursor-pointer transition-colors duration-200" style="color:rgba(255,255,255,0.35);" onmouseover="this.style.color='#ffb781'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Contact Us</li>
+<li class="font-body-md text-body-md cursor-pointer transition-colors duration-200" style="color:rgba(255,255,255,0.35);" onmouseover="this.style.color='#ffb781'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Social Media</li>
+<li class="font-body-md text-body-md cursor-pointer transition-colors duration-200" style="color:rgba(255,255,255,0.35);" onmouseover="this.style.color='#ffb781'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Careers</li>
 </ul>
 </div>
 </footer>

@@ -4,6 +4,7 @@
 
 const bcrypt = require('bcrypt');
 const { pool } = require('../src/db');
+const { generateEmiSchedule } = require('../src/emi');
 
 async function main() {
   const client = await pool.connect();
@@ -15,11 +16,19 @@ async function main() {
 
     const passwordHash = await bcrypt.hash('password123', 10);
     const managerRes = await client.query(
-      `INSERT INTO managers (email, password_hash, full_name, phone)
-       VALUES ($1, $2, $3, $4) RETURNING id`,
+      `INSERT INTO managers (email, password_hash, full_name, phone, is_admin)
+       VALUES ($1, $2, $3, $4, TRUE) RETURNING id`,
       ['admin@academy.test', passwordHash, 'Admin Manager', '+1-555-0100']
     );
     const managerId = managerRes.rows[0].id;
+
+    // A non-admin manager, to demonstrate role-based settings (no academy/team
+    // access) and the per-user dashboard theme.
+    await client.query(
+      `INSERT INTO managers (email, password_hash, full_name, phone, is_admin)
+       VALUES ($1, $2, $3, $4, FALSE)`,
+      ['staff@academy.test', passwordHash, 'Staff Member', '+1-555-0200']
+    );
 
     await client.query(
       `INSERT INTO academy_settings (id, name, support_email, support_phone, primary_color)
@@ -27,20 +36,37 @@ async function main() {
       ['Virtuoso Music Academy', 'support@academy.test', '+1-555-0199', '#8b4f1b']
     );
 
+    // Courses sourced from https://academy.sevenstonestudio.com
+    // Columns: name, level, capacity, emi_count, emi_amount_cents (per installment)
     const courses = [
-      ['Beginner Piano',  'Beginner',     'Ms. Anya Sharma',  'Monday',    '16:00', 15],
-      ['Intermediate Guitar', 'Intermediate', 'Mr. Liam Carter', 'Wednesday', '17:30', 12],
-      ['Advanced Violin', 'Advanced',     'Dr. Maya Patel',   'Friday',    '18:00', 8],
+      // Music Production & Technology
+      ['Music Production',                         'Beginner to Intermediate', 20, 6,  200000],
+      ['Advanced Music Production & Film Scoring', 'Beginner to Advanced',     20, 12, 350000],
+      ['Professional DJing',                       'Beginner to Advanced',     20, 6,  250000],
+      // Performing Arts
+      ['Music Foundation Training Programme',      'Beginner to Intermediate', 20, 6,  150000],
+      ['Pro Guitarist',                            'All Levels',               20, 9,  200000],
+      ['Vocal Training',                           'Beginner to Professional', 20, 6,  180000],
+      // Music Theory
+      ['Music Theory',                             'All Levels',               20, 3,  120000],
+      ['Composition & Songwriting',                'Beginner to Advanced',     20, 6,  220000],
+      ['Arrangement & Orchestration',              'Intermediate to Advanced', 20, 6,  240000],
     ];
     const courseIds = [];
     for (const c of courses) {
       const r = await client.query(
-        `INSERT INTO courses (name, level, instructor, schedule_day, schedule_time, capacity)
-         VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`,
+        `INSERT INTO courses (name, level, capacity, emi_count, emi_amount_cents)
+         VALUES ($1,$2,$3,$4,$5) RETURNING id`,
         c
       );
       courseIds.push(r.rows[0].id);
     }
+
+    // Demonstrate variable EMIs: a higher first installment, then lighter months.
+    await client.query(
+      `UPDATE courses SET emi_count = 4, emi_amounts = $1 WHERE id = $2`,
+      [[500000, 300000, 300000, 300000], courseIds[1]] // Advanced Music Production & Film Scoring
+    );
 
     const students = [
       ['Olivia Bennett', 'olivia.b@example.com', '+1-555-0101', 'Piano',  '2010-05-12', 'Robert Bennett'],
@@ -49,39 +75,46 @@ async function main() {
       ['Noah Williams',  'noah.w@example.com',   '+1-555-0104', 'Piano',  '2011-11-30', 'Sarah Williams'],
       ['Ava Martinez',   'ava.m@example.com',    '+1-555-0105', 'Guitar', '2009-07-17', 'Carlos Martinez'],
     ];
-    const studentIds = [];
-    for (const s of students) {
+    // Backdate registrations a few months so the generated EMI schedule shows a
+    // realistic mix of past-due and upcoming installments.
+    const students_meta = [];
+    for (let i = 0; i < students.length; i++) {
       const r = await client.query(
-        `INSERT INTO students (full_name, email, phone, instrument, date_of_birth, guardian_name)
-         VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`,
-        s
+        `INSERT INTO students (full_name, email, phone, instrument, date_of_birth, guardian_name, registration_date)
+         VALUES ($1,$2,$3,$4,$5,$6, NOW() - ($7 || ' months')::interval) RETURNING id, registration_date`,
+        [...students[i], i + 1]
       );
-      studentIds.push(r.rows[0].id);
+      students_meta.push({ id: r.rows[0].id, registration_date: r.rows[0].registration_date, courseId: courseIds[i % courseIds.length] });
     }
 
-    // Enroll each student in one course (round robin)
-    for (let i = 0; i < studentIds.length; i++) {
+    // Enroll each student and materialise their course's EMI schedule.
+    for (const m of students_meta) {
       await client.query(
         `INSERT INTO enrollments (student_id, course_id) VALUES ($1, $2)`,
-        [studentIds[i], courseIds[i % courseIds.length]]
+        [m.id, m.courseId]
       );
+      const course = await client.query('SELECT emi_count, emi_amount_cents, emi_amounts FROM courses WHERE id = $1', [m.courseId]);
+      await generateEmiSchedule(client, {
+        studentId: m.id,
+        courseId: m.courseId,
+        regDate: m.registration_date,
+        emiCount: course.rows[0].emi_count,
+        emiAmountCents: course.rows[0].emi_amount_cents,
+        emiAmounts: course.rows[0].emi_amounts,
+      });
     }
 
-    // Invoices: mix of paid / pending / overdue
-    const invoices = [
-      ['INV-1001', studentIds[0], 15000, 'paid',    '2026-04-15', new Date('2026-04-10')],
-      ['INV-1002', studentIds[1], 18000, 'pending', '2026-06-01', null],
-      ['INV-1003', studentIds[2], 22000, 'overdue', '2026-04-30', null],
-      ['INV-1004', studentIds[3], 15000, 'pending', '2026-06-10', null],
-      ['INV-1005', studentIds[4], 18000, 'paid',    '2026-05-01', new Date('2026-04-28')],
-    ];
-    for (const inv of invoices) {
-      await client.query(
-        `INSERT INTO invoices (invoice_number, student_id, amount_cents, status, due_date, paid_at)
-         VALUES ($1,$2,$3,$4,$5,$6)`,
-        inv
-      );
-    }
+    // Mark the earliest already-due installments paid for a couple of students,
+    // so the section demonstrates paid / pending / overdue states.
+    await client.query(
+      `UPDATE invoices SET status = 'paid', paid_at = NOW()
+       WHERE id IN (
+         SELECT id FROM invoices
+         WHERE student_id IN ($1, $2) AND due_date < CURRENT_DATE
+         ORDER BY student_id, emi_number
+       )`,
+      [students_meta[0].id, students_meta[4].id]
+    );
 
     const notifications = [
       [managerId, 'payment',   'Invoice INV-1003 is overdue',         'Sophia Khan has an overdue balance of ₹220.', 'high', null],
@@ -99,7 +132,8 @@ async function main() {
 
     await client.query('COMMIT');
     console.log('Seed complete.');
-    console.log('  manager: admin@academy.test / password123');
+    console.log('  admin: admin@academy.test / password123');
+    console.log('  staff: staff@academy.test / password123 (non-admin)');
   } catch (err) {
     await client.query('ROLLBACK');
     console.error('Seed failed:', err);

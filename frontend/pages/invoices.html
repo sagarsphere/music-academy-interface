@@ -1,9 +1,9 @@
 <!DOCTYPE html><html class="light" lang="en"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Earth &amp; Timber - Invoices</title>
+<title>Seven Stones Studio - Invoices</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <script id="tailwind-config">
@@ -131,17 +131,13 @@
 <div class="flex justify-between items-end mb-xl">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-on-background mb-xs">Invoices</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Manage and track student billing.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">EMI schedules are created automatically when a student registers. Generating an invoice marks it paid and emails the receipt to the student.</p>
 </div>
-<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-body-md font-medium shadow-sm hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center gap-sm" onclick="document.getElementById('new-invoice-modal').classList.remove('hidden')">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
-                    Create New Invoice
-                </button>
 </div>
 <!-- Bento Grid Layout for Stats & List -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
-<!-- Stats Column -->
-<div class="lg:col-span-1 flex flex-col gap-lg">
+<div class="flex flex-col gap-lg">
+<!-- Stats Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
 <div class="bg-surface-container-lowest rounded-lg p-lg shadow-sm border border-outline-variant">
 <div class="flex items-center justify-between mb-sm">
 <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Outstanding</h3>
@@ -152,15 +148,15 @@
 </div>
 <div class="bg-surface-container-lowest rounded-lg p-lg shadow-sm border border-outline-variant">
 <div class="flex items-center justify-between mb-sm">
-<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Collected This Month</h3>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Collected</h3>
 <span class="material-symbols-outlined text-primary">trending_up</span>
 </div>
 <p class="font-headline-lg text-headline-lg text-on-surface" data-stat="collected">—</p>
 <p class="font-body-md text-body-md text-on-surface-variant mt-xs">All-time paid</p>
 </div>
 </div>
-<!-- Invoice List Column -->
-<div class="lg:col-span-2 bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+<!-- Invoice List (full width) -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
 <div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
 <h3 class="font-headline-md text-headline-md text-on-surface">Recent Invoices</h3>
 <div class="flex gap-sm items-center">
@@ -182,57 +178,23 @@
 <tr class="border-b border-outline-variant bg-surface-container-low">
 <th class="py-sm px-lg font-label-md text-label-md text-on-surface-variant font-medium">Invoice ID</th>
 <th class="py-sm px-lg font-label-md text-label-md text-on-surface-variant font-medium">Student</th>
-<th class="py-sm px-lg font-label-md text-label-md text-on-surface-variant font-medium">Date</th>
+<th class="py-sm px-lg font-label-md text-label-md text-on-surface-variant font-medium">Course / EMI</th>
+<th class="py-sm px-lg font-label-md text-label-md text-on-surface-variant font-medium">Due Date</th>
 <th class="py-sm px-lg font-label-md text-label-md text-on-surface-variant font-medium">Amount</th>
 <th class="py-sm px-lg font-label-md text-label-md text-on-surface-variant font-medium">Status</th>
+<th class="py-sm px-lg font-label-md text-label-md text-on-surface-variant font-medium text-right">Action</th>
 </tr>
 </thead>
-<tbody id="invoices-tbody"><tr><td colspan="5" class="p-md text-center text-on-surface-variant">Loading…</td></tr></tbody>
+<tbody id="invoices-tbody"><tr><td colspan="7" class="p-md text-center text-on-surface-variant">Loading…</td></tr></tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
 </main>
-<!-- Create New Invoice Modal -->
-<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-md bg-on-background/50 backdrop-blur-sm transition-opacity" id="new-invoice-modal">
-<div class="bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant w-full max-w-lg overflow-hidden flex flex-col max-h-[921px]">
-<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
-<h3 class="font-headline-md text-headline-md text-on-surface">Create New Invoice</h3>
-<button class="p-xs text-on-surface-variant hover:text-error transition-colors rounded-full hover:bg-error-container/20" onclick="document.getElementById('new-invoice-modal').classList.add('hidden')">
-<span class="material-symbols-outlined">close</span>
-</button>
-</div>
-<form id="new-invoice-form" class="p-lg overflow-y-auto flex flex-col gap-lg flex-grow">
-<div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant">Student</label>
-<select name="student_id" id="invoice-student-select" required class="w-full p-sm rounded-lg border border-outline text-on-surface font-body-md bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
-<option disabled selected value="">Select a student</option>
-</select>
-</div>
-<div class="grid grid-cols-2 gap-lg">
-<div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant">Amount (₹)</label>
-<input name="amount" required step="0.01" min="0" class="w-full p-sm rounded-lg border border-outline text-on-surface font-body-md bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="0.00" type="number">
-</div>
-<div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant">Due Date</label>
-<input name="due_date" class="w-full p-sm rounded-lg border border-outline text-on-surface font-body-md bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="date">
-</div>
-</div>
-<div class="border-t border-outline-variant bg-surface-container-low flex justify-end gap-md pt-md -mx-lg -mb-lg px-lg pb-lg">
-<button type="button" class="px-md py-sm rounded-lg font-body-md font-medium text-primary hover:bg-primary-container/10 transition-colors" onclick="document.getElementById('new-invoice-modal').classList.add('hidden')">
-                    Cancel
-                </button>
-<button type="submit" class="px-md py-sm rounded-lg font-body-md font-medium bg-primary text-on-primary hover:bg-primary-container shadow-sm transition-colors">
-                    Generate Invoice
-                </button>
-</div>
-</form>
-</div>
-</div>
 <script src="../assets/js/api.js"></script>
 <script src="../assets/js/auth.js" data-guard></script>
 <script src="../assets/js/nav.js"></script>
+<script src="../assets/vendor/jspdf.umd.min.js"></script>
 <script src="../assets/js/pages/invoices.js"></script>
 </body></html>

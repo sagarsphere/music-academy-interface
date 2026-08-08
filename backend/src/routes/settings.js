@@ -21,6 +21,10 @@ router.patch('/', async (req, res, next) => {
     const { academy, manager } = req.body || {};
 
     if (academy) {
+      // Academy-wide settings are admin-only; personal settings (below) are not.
+      if (!req.user.is_admin) {
+        return res.status(403).json({ error: 'Only an administrator can change academy settings' });
+      }
       const allowed = ['name', 'support_email', 'support_phone', 'primary_color'];
       const updates = [];
       const params = [];
@@ -46,7 +50,8 @@ router.patch('/', async (req, res, next) => {
     }
 
     if (manager) {
-      const allowed = ['full_name', 'phone'];
+      // A manager may always edit their own profile, contact details and theme.
+      const allowed = ['full_name', 'phone', 'theme_color'];
       const updates = [];
       const params = [];
       for (const key of allowed) {
@@ -76,7 +81,7 @@ router.patch('/', async (req, res, next) => {
     }
 
     const academyRes = await db.query('SELECT * FROM academy_settings WHERE id = 1');
-    const managerRes = await db.query('SELECT id, email, full_name, phone FROM managers WHERE id = $1', [req.user.id]);
+    const managerRes = await db.query('SELECT id, email, full_name, phone, is_admin, theme_color FROM managers WHERE id = $1', [req.user.id]);
     res.json({ academy: academyRes.rows[0] || null, manager: managerRes.rows[0] });
   } catch (err) { next(err); }
 });

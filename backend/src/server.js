@@ -17,6 +17,14 @@ const app = express();
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 
+// API responses (especially /api/auth/me) must never be cached by the browser —
+// otherwise a stale "logged in" response can be replayed after logout, e.g. on
+// back-button navigation.
+app.use('/api', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/students', studentsRoutes);
 app.use('/api/courses', coursesRoutes);
@@ -26,6 +34,17 @@ app.use('/api/settings', settingsRoutes);
 
 // Serve frontend (same origin → no CORS).
 const frontendDir = path.resolve(__dirname, '..', '..', 'frontend');
+
+// Prevent admin HTML pages from being stored in the browser cache or bfcache.
+// Without this, pressing the back button after logout restores the frozen page
+// from bfcache without re-running the auth guard.
+app.use('/pages', (req, res, next) => {
+  if (req.path.endsWith('.html')) {
+    res.setHeader('Cache-Control', 'no-store');
+  }
+  next();
+});
+
 app.use(express.static(frontendDir));
 
 // 404 for unknown /api/* paths

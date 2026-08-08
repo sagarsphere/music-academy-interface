@@ -1,9 +1,9 @@
 <!DOCTYPE html><html class="light" lang="en"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Notifications - Earth &amp; Timber Academy</title>
+<title>Notifications - Seven Stones Studio Academy</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <style>
@@ -104,7 +104,7 @@
 <!-- SideNavBar (injected by nav.js) -->
 <div id="app-sidebar"></div>
 <!-- TopNavBar -->
-<header class="fixed top-0 right-0 w-[calc(100%-16rem)] bg-surface/60 backdrop-blur-lg border-b border-outline-variant flex justify-between items-center h-16 px-lg z-10">
+<header class="hidden md:flex fixed top-0 right-0 w-[calc(100%-16rem)] bg-surface/60 backdrop-blur-lg border-b border-outline-variant justify-between items-center h-16 px-lg z-10">
 <div class="flex items-center gap-lg w-1/2">
 <h2 class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">Academy Portal</h2>
 <div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-primary rounded-full transition-shadow">
@@ -125,26 +125,26 @@
 </div>
 </header>
 <!-- Main Canvas -->
-<main class="ml-64 pt-20 px-xl pb-xl min-h-screen">
+<main class="md:ml-64 md:pt-20 px-xl pb-xl min-h-screen">
 <!-- Header Section -->
-<div class="flex items-end justify-between mb-lg border-b border-outline-variant/30 pb-md">
+<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-md mb-lg border-b border-outline-variant/30 pb-md">
 <div>
 <h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Notifications</h1>
 <p class="font-body-md text-body-md text-on-surface-variant" id="unread-line">Loading…</p>
 </div>
 <div class="flex gap-md">
-<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs">
+<button id="mark-all-btn" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs">
 <span class="material-symbols-outlined text-[18px]">done_all</span>
                     Mark all as read
                 </button>
-<button class="font-label-md text-label-md text-error hover:text-on-error-container transition-colors flex items-center gap-xs">
+<button id="clear-all-btn" class="hidden font-label-md text-label-md text-error hover:text-on-error-container transition-colors flex items-center gap-xs">
 <span class="material-symbols-outlined text-[18px]">delete</span>
                     Clear all
                 </button>
 </div>
 </div>
 <!-- Filter Chips -->
-<div class="flex gap-sm mb-lg" id="filter-chips">
+<div class="flex flex-wrap gap-sm mb-lg" id="filter-chips">
 <button data-filter="all" class="px-md py-xs rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm">All Alerts</button>
 <button data-filter="unread" class="px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high">Unread</button>
 <button data-filter="important" class="px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high">Important</button>

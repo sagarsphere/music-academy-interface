@@ -9,10 +9,12 @@ function getTransporter() {
     console.warn('SMTP_HOST not set — password-reset emails will be logged to console instead of sent.');
     return null;
   }
+  const secure = config.smtp.port === 465;
   transporter = nodemailer.createTransport({
     host: config.smtp.host,
     port: config.smtp.port,
-    secure: config.smtp.port === 465,
+    secure,                 // 465 = implicit TLS; 587 = STARTTLS (below)
+    requireTLS: !secure,    // force STARTTLS on 587 so credentials are never sent in clear
     auth: config.smtp.user ? { user: config.smtp.user, pass: config.smtp.pass } : undefined,
   });
   return transporter;
@@ -35,4 +37,49 @@ async function sendResetEmail(to, token) {
   await t.sendMail({ from: config.smtp.from, to, subject, text, html });
 }
 
-module.exports = { sendResetEmail };
+// Email a generated invoice (PDF attachment) to a student from the academy's
+// official address (config.smtp.from). Returns { sent: boolean }.
+async function sendInvoiceEmail({ to, studentName, invoiceNumber, academyName, supportEmail, supportPhone, pdfBase64 }) {
+  const academy = academyName || 'Seven Stones Studio';
+  const subject = `${academy} — Invoice ${invoiceNumber}`;
+  const contact = [
+    supportEmail ? `Email: ${supportEmail}` : null,
+    supportPhone ? `Phone: ${supportPhone}` : null,
+  ].filter(Boolean).join('  |  ');
+
+  const text =
+    `Dear ${studentName || 'Student'},\n\n` +
+    `Please find attached your invoice ${invoiceNumber} from ${academy}. ` +
+    `This confirms the payment we have received for your course.\n\n` +
+    `If you have any questions about this invoice, please get in touch.\n\n` +
+    `Warm regards,\n${academy}\n${contact}`;
+
+  const html =
+    `<p>Dear ${studentName || 'Student'},</p>` +
+    `<p>Please find attached your invoice <strong>${invoiceNumber}</strong> from <strong>${academy}</strong>. ` +
+    `This confirms the payment we have received for your course.</p>` +
+    `<p>If you have any questions about this invoice, please get in touch.</p>` +
+    `<p>Warm regards,<br>${academy}${contact ? `<br><span style="color:#555">${contact}</span>` : ''}</p>`;
+
+  const t = getTransporter();
+  if (!t) {
+    console.log(`[mailer] SMTP not configured — would email invoice ${invoiceNumber} to ${to}`);
+    return { sent: false };
+  }
+
+  await t.sendMail({
+    from: config.smtp.from,
+    to,
+    subject,
+    text,
+    html,
+    attachments: [{
+      filename: `${invoiceNumber}.pdf`,
+      content: Buffer.from(pdfBase64, 'base64'),
+      contentType: 'application/pdf',
+    }],
+  });
+  return { sent: true };
+}
+
+module.exports = { sendResetEmail, sendInvoiceEmail };
