@@ -82,4 +82,71 @@ async function sendInvoiceEmail({ to, studentName, invoiceNumber, academyName, s
   return { sent: true };
 }
 
-module.exports = { sendResetEmail, sendInvoiceEmail };
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+function rupees(cents) {
+  return '₹' + (Number(cents || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Email a studio client invoice (PDF attachment). Replies go to the studio's
+// own email when one is set in Studio → Payment Details. Returns { sent }.
+async function sendStudioInvoiceEmail({
+  to, clientName, invoiceNumber, projectTitle, totalCents, balanceCents, dueDate,
+  message, businessName, businessEmail, businessPhone, pdfBase64,
+}) {
+  const studio = businessName || 'Seven Stones Studio';
+  const subject = `${studio} — Invoice ${invoiceNumber}${projectTitle ? ` (${projectTitle})` : ''}`;
+  const contact = [
+    businessEmail ? `Email: ${businessEmail}` : null,
+    businessPhone ? `Phone: ${businessPhone}` : null,
+  ].filter(Boolean).join('  |  ');
+  const due = dueDate ? new Date(dueDate + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
+  const balanceLine = balanceCents > 0
+    ? `Balance due: ${rupees(balanceCents)}${due ? ` by ${due}` : ''}.`
+    : 'This invoice is fully paid — thank you!';
+
+  const text =
+    `Dear ${clientName || 'Client'},\n\n` +
+    (message ? `${message}\n\n` : '') +
+    `Please find attached invoice ${invoiceNumber}${projectTitle ? ` for "${projectTitle}"` : ''} from ${studio}.\n` +
+    `Invoice total: ${rupees(totalCents)}\n${balanceLine}\n\n` +
+    `Bank / UPI payment details are listed at the bottom of the invoice. Please quote the invoice number with your payment.\n\n` +
+    `Warm regards,\n${studio}\n${contact}`;
+
+  const html =
+    `<p>Dear ${escapeHtml(clientName || 'Client')},</p>` +
+    (message ? `<p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>` : '') +
+    `<p>Please find attached invoice <strong>${escapeHtml(invoiceNumber)}</strong>` +
+    (projectTitle ? ` for <strong>${escapeHtml(projectTitle)}</strong>` : '') +
+    ` from <strong>${escapeHtml(studio)}</strong>.</p>` +
+    `<p>Invoice total: <strong>${rupees(totalCents)}</strong><br>${escapeHtml(balanceLine)}</p>` +
+    `<p>Bank / UPI payment details are listed at the bottom of the invoice. Please quote the invoice number with your payment.</p>` +
+    `<p>Warm regards,<br>${escapeHtml(studio)}${contact ? `<br><span style="color:#555">${escapeHtml(contact)}</span>` : ''}</p>`;
+
+  const t = getTransporter();
+  if (!t) {
+    console.log(`[mailer] SMTP not configured — would email studio invoice ${invoiceNumber} to ${to}`);
+    return { sent: false };
+  }
+
+  await t.sendMail({
+    from: config.smtp.from,
+    replyTo: businessEmail || undefined,
+    to,
+    subject,
+    text,
+    html,
+    attachments: [{
+      filename: `${String(invoiceNumber).replace(/[\/\\]/g, '-')}.pdf`,
+      content: Buffer.from(pdfBase64, 'base64'),
+      contentType: 'application/pdf',
+    }],
+  });
+  return { sent: true };
+}
+
+module.exports = { sendResetEmail, sendInvoiceEmail, sendStudioInvoiceEmail };

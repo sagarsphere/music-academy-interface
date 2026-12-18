@@ -171,3 +171,68 @@ Required. Body may include any of:
 }
 ```
 Manager password change requires `current_password` in the same `manager` object.
+
+---
+
+## Studio (client billing)
+
+Recording / production / post-production client billing, separate from the academy's
+students and EMI invoices. All endpoints require a signed-in manager. Money is in paise
+(`*_cents`). Dates are `YYYY-MM-DD` strings.
+
+Services: `Recording`, `Editing`, `Music Production`, `Mixing`, `Film Editing/Mixing`.
+
+### `GET /api/studio/settings`
+Returns the studio's business + bank details (printed on every client invoice), the
+service and unit lists, and whether the caller may edit settings.
+Response: `{ "settings": { ... }, "services": [...], "units": [...], "can_edit_settings": true }`
+
+### `PATCH /api/studio/settings`
+**Admin only** (403 otherwise). Any of: `business_name`, `address`, `email`, `phone`, `gstin`,
+`pan`, `account_holder`, `bank_name`, `account_number`, `ifsc_code`, `branch`, `account_type`,
+`upi_id`, `default_tax_percent`, `default_due_days`, `default_terms`. IFSC, PAN and UPI formats
+are validated.
+
+### `GET /api/studio/clients`
+Client directory with `invoice_count`, `billed_cents`, `outstanding_cents`, `last_invoice_date`.
+
+### `POST /api/studio/clients` · `PATCH /api/studio/clients/:id` · `DELETE /api/studio/clients/:id`
+Body: `{ full_name*, phone*, email, organisation, address, gstin, notes }`.
+Deleting a client keeps their invoices (client details are snapshotted on each invoice).
+
+### `GET /api/studio/invoices`
+Response: `{ "invoices": [...], "totals": { billed_cents, received_cents, outstanding_cents, overdue_count, draft_count, client_count } }`.
+Each invoice has `stored_status` (`draft|sent|paid|cancelled`) and a display `status`
+that also derives `partial` (some payment received) and `overdue` (past due, unpaid).
+
+### `GET /api/studio/invoices/:id`
+
+### `POST /api/studio/invoices`
+Creates a draft (or `"status": "sent"`). Number is allocated per Indian financial year:
+`SSS/26-27/001`. Totals are recomputed server-side.
+```json
+{
+  "client": { "id": null, "full_name": "Aarav Mehta", "phone": "+91 98765 43210", "email": "...", "organisation": "...", "address": "...", "gstin": "..." },
+  "project_title": "Monsoon Nights", "session_dates": "12–14 Dec 2026",
+  "issue_date": "2026-12-18", "due_date": "2026-12-25",
+  "services": ["Recording", "Mixing"],
+  "line_items": [{ "service": "Recording", "description": "Vocals", "qty": 6, "unit": "Hour", "rate_cents": 150000 }],
+  "discount_cents": 0, "tax_percent": 18, "amount_paid_cents": 0, "notes": "...", "terms": "..."
+}
+```
+With no `client.id` a new client is created; with an `id` that client's record is updated.
+
+### `PATCH /api/studio/invoices/:id`
+Either a full edit (same body as POST) or a status-only change:
+`{ "status": "sent" | "paid" | "cancelled" | "draft" }`. `paid` sets the amount received to the total.
+
+### `POST /api/studio/invoices/:id/payments`
+Body: `{ "amount_cents": 500000 }`. Adds to the amount received; becomes `paid` when the balance hits 0.
+
+### `DELETE /api/studio/invoices/:id`
+Drafts only — issued invoices should be cancelled so the number series stays intact.
+
+### `POST /api/studio/invoices/:id/email`
+Body: `{ "pdf_base64": "...", "message": "optional personal note" }`. Emails the PDF (built in the
+browser) to the client's email with Reply-To set to the studio email. A draft becomes `sent`.
+Response: `{ ok, to, sent, invoice }` — `sent: false` when SMTP isn't configured.

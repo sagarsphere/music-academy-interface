@@ -1,0 +1,511 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Seven Stones Studio - Studio Clients</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Playfair+Display:wght@400&family=Lato:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb781",
+                        "inverse-on-surface": "#fceee7",
+                        "error": "#ba1a1a",
+                        "on-background": "#211a16",
+                        "surface-variant": "#ede0d9",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#211a16",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "on-primary-fixed": "#301400",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#fff8f5",
+                        "on-tertiary-fixed": "#001e2e",
+                        "secondary-container": "#fdd1b3",
+                        "primary": "#8b4f1b",
+                        "outline": "#857468",
+                        "tertiary": "#206489",
+                        "surface-bright": "#fff8f5",
+                        "tertiary-container": "#3f7da3",
+                        "on-secondary-container": "#795840",
+                        "on-tertiary-container": "#00060c",
+                        "on-primary-container": "#0c0300",
+                        "inverse-surface": "#362f2a",
+                        "surface-dim": "#e5d8d0",
+                        "surface-container": "#f9ebe4",
+                        "secondary": "#78583f",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#fff1e9",
+                        "secondary-fixed": "#ffdcc4",
+                        "inverse-primary": "#ffb781",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#8c4f1b",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#d8c2b5",
+                        "surface-container-high": "#f3e6de",
+                        "on-surface-variant": "#53443a",
+                        "background": "#fff8f5",
+                        "surface-container-highest": "#ede0d9",
+                        "on-secondary-fixed-variant": "#5e402a",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#a96731",
+                        "on-secondary-fixed": "#2c1604",
+                        "tertiary-fixed": "#c8e6ff",
+                        "secondary-fixed-dim": "#e8bea0",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#6f3803",
+                        "primary-fixed": "#ffdcc5",
+                        "tertiary-fixed-dim": "#92cdf7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Lexend"],
+                        "label-md": ["Lexend"],
+                        "body-md": ["Lexend"],
+                        "headline-lg": ["Lexend"],
+                        "body-lg": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style type="text/tailwindcss">
+  @layer components {
+    .sf { @apply bg-surface border border-outline-variant rounded-lg px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed; }
+  }
+</style>
+<style>
+  [hidden] { display: none !important; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
+  .tab-btn[aria-selected="true"] { color: var(--up, #8b4f1b); border-color: var(--up, #8b4f1b); font-weight: 600; }
+  body.modal-open { overflow: hidden; }
+  /* Line-item grid cells must be allowed to shrink below their inputs' intrinsic width on phones. */
+  [data-row] > * { min-width: 0; }
+  [data-row] input, [data-row] select { width: 100%; min-width: 0; }
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar (injected by nav.js) -->
+<div id="app-sidebar"></div>
+
+<main class="pt-10 md:pl-72 pr-lg pb-xl pl-lg min-h-screen">
+<div class="max-w-6xl mx-auto">
+
+<!-- Page header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-xl">
+  <div>
+    <p class="font-label-md text-label-md uppercase tracking-wider text-primary mb-xs">Studio</p>
+    <h2 class="font-headline-lg text-headline-lg text-on-background mb-xs">Studio Clients &amp; Invoices</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant">Recording, production and post-production billing — kept separate from the academy.</p>
+  </div>
+  <div class="flex gap-sm shrink-0">
+    <button id="btn-new-client" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-lg font-label-md text-label-md font-medium text-primary border border-primary/40 hover:bg-primary-container/20 transition-colors">
+      <span class="material-symbols-outlined" style="font-size:18px;">person_add</span>New Client</button>
+    <button id="btn-new-invoice" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-lg font-label-md text-label-md font-medium text-on-primary bg-primary hover:bg-primary-container shadow-sm transition-colors">
+      <span class="material-symbols-outlined" style="font-size:18px;">add</span>New Invoice</button>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-lg mb-lg">
+  <div class="bg-surface-container-lowest rounded-lg p-lg shadow-sm border border-outline-variant">
+    <div class="flex items-center justify-between mb-sm">
+      <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Billed</h3>
+      <span class="material-symbols-outlined text-primary">request_quote</span>
+    </div>
+    <p class="font-headline-md text-headline-md text-on-surface" data-stat="billed">—</p>
+    <p class="font-body-md text-body-md text-on-surface-variant mt-xs" data-stat="drafts">—</p>
+  </div>
+  <div class="bg-surface-container-lowest rounded-lg p-lg shadow-sm border border-outline-variant">
+    <div class="flex items-center justify-between mb-sm">
+      <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Received</h3>
+      <span class="material-symbols-outlined text-primary">trending_up</span>
+    </div>
+    <p class="font-headline-md text-headline-md text-on-surface" data-stat="received">—</p>
+    <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Advances &amp; payments</p>
+  </div>
+  <div class="bg-surface-container-lowest rounded-lg p-lg shadow-sm border border-outline-variant">
+    <div class="flex items-center justify-between mb-sm">
+      <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Outstanding</h3>
+      <span class="material-symbols-outlined text-tertiary">account_balance_wallet</span>
+    </div>
+    <p class="font-headline-md text-headline-md text-on-surface" data-stat="outstanding">—</p>
+    <p class="font-body-md text-body-md text-on-surface-variant mt-xs" data-stat="overdue">—</p>
+  </div>
+  <div class="bg-surface-container-lowest rounded-lg p-lg shadow-sm border border-outline-variant">
+    <div class="flex items-center justify-between mb-sm">
+      <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Clients</h3>
+      <span class="material-symbols-outlined text-primary">groups</span>
+    </div>
+    <p class="font-headline-md text-headline-md text-on-surface" data-stat="clients">—</p>
+    <p class="font-body-md text-body-md text-on-surface-variant mt-xs">In your directory</p>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div>
+  <div role="tablist" class="flex gap-xs border-b border-outline-variant mb-lg overflow-x-auto overflow-y-hidden">
+    <button role="tab" data-tab="invoices" class="tab-btn flex items-center gap-xs px-md py-sm -mb-px border-b-2 border-transparent text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors whitespace-nowrap">
+      <span class="material-symbols-outlined" style="font-size:18px;">receipt_long</span>Invoices</button>
+    <button role="tab" data-tab="clients" class="tab-btn flex items-center gap-xs px-md py-sm -mb-px border-b-2 border-transparent text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors whitespace-nowrap">
+      <span class="material-symbols-outlined" style="font-size:18px;">contacts</span>Clients</button>
+    <button role="tab" data-tab="billing" class="tab-btn flex items-center gap-xs px-md py-sm -mb-px border-b-2 border-transparent text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors whitespace-nowrap">
+      <span class="material-symbols-outlined" style="font-size:18px;">account_balance</span>Payment Details<span id="billing-lock" class="material-symbols-outlined" style="font-size:16px;" hidden title="Only an administrator can edit">lock</span></button>
+  </div>
+
+  <!-- Invoices panel -->
+  <section data-panel="invoices" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden">
+    <div class="p-lg border-b border-outline-variant flex flex-col md:flex-row md:justify-between md:items-center gap-sm bg-surface-bright">
+      <h3 class="font-headline-md text-headline-md text-on-surface">Client Invoices</h3>
+      <div class="flex gap-sm items-center flex-wrap">
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+          <input id="inv-search" type="search" placeholder="Search invoice, client, project" class="pl-8 pr-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none w-64">
+        </div>
+        <select id="inv-status" class="py-1.5 pl-3 pr-8 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+          <option value="">All statuses</option>
+          <option value="draft">Draft</option>
+          <option value="unpaid">Unpaid (sent, part-paid, overdue)</option>
+          <option value="overdue">Overdue</option>
+          <option value="paid">Paid</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-outline-variant bg-surface-container-low">
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium">Invoice</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium">Client</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium">Services</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium">Due</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium text-right">Total</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium text-right">Balance</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium">Status</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inv-tbody"><tr><td colspan="8" class="p-md text-center text-on-surface-variant">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Clients panel -->
+  <section data-panel="clients" hidden class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden">
+    <div class="p-lg border-b border-outline-variant flex flex-col md:flex-row md:justify-between md:items-center gap-sm bg-surface-bright">
+      <h3 class="font-headline-md text-headline-md text-on-surface">Client Directory</h3>
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+        <input id="client-search" type="search" placeholder="Search name, organisation, phone" class="pl-8 pr-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none w-64">
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-outline-variant bg-surface-container-low">
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium">Client</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium">Contact</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium text-right">Invoices</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium text-right">Billed</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium text-right">Outstanding</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium">Last invoice</th>
+            <th class="py-sm px-md font-label-md text-label-md text-on-surface-variant font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="client-tbody"><tr><td colspan="7" class="p-md text-center text-on-surface-variant">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Payment details panel (admin-editable) -->
+  <section data-panel="billing" hidden>
+    <div id="billing-readonly-note" hidden class="mb-md flex items-start gap-sm px-md py-sm rounded-lg bg-secondary-container/40 text-on-secondary-container font-body-md text-body-md">
+      <span class="material-symbols-outlined" style="font-size:20px;">lock</span>
+      <span>These details are printed on every client invoice. Only an administrator can change them.</span>
+    </div>
+    <form id="billing-form" class="flex flex-col gap-lg" autocomplete="off">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+        <!-- Bank account -->
+        <div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant p-lg">
+          <div class="mb-md border-b border-outline-variant pb-sm">
+            <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-primary">account_balance</span>Bank Account</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Printed at the bottom of every client invoice so clients know where to pay.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs sm:col-span-2"><span class="font-label-md text-label-md text-on-surface-variant">Account Holder Name</span>
+              <input name="account_holder" class="sf" type="text" placeholder="Seven Stones Studio"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Bank Name</span>
+              <input name="bank_name" class="sf" type="text" placeholder="e.g. HDFC Bank"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Account Type</span>
+              <select name="account_type" class="sf"><option value="">—</option><option>Current</option><option>Savings</option></select></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Account Number</span>
+              <input name="account_number" class="sf" type="text" inputmode="numeric" placeholder="000123456789"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">IFSC Code</span>
+              <input name="ifsc_code" class="sf uppercase" type="text" maxlength="11" placeholder="HDFC0001234"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Branch</span>
+              <input name="branch" class="sf" type="text" placeholder="Branch name / city"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">UPI ID</span>
+              <input name="upi_id" class="sf" type="text" placeholder="studio@okhdfcbank"></label>
+          </div>
+        </div>
+        <!-- Business details -->
+        <div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant p-lg">
+          <div class="mb-md border-b border-outline-variant pb-sm">
+            <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-primary">storefront</span>Studio Details</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Shown in the “From” section of the invoice.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs sm:col-span-2"><span class="font-label-md text-label-md text-on-surface-variant">Business Name *</span>
+              <input name="business_name" required class="sf" type="text"></label>
+            <label class="flex flex-col gap-xs sm:col-span-2"><span class="font-label-md text-label-md text-on-surface-variant">Address</span>
+              <textarea name="address" rows="2" class="sf resize-none"></textarea></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Phone</span>
+              <input name="phone" class="sf" type="tel"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Email (client replies go here)</span>
+              <input name="email" class="sf" type="email"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">GSTIN</span>
+              <input name="gstin" class="sf uppercase" type="text" maxlength="15"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">PAN</span>
+              <input name="pan" class="sf uppercase" type="text" maxlength="10"></label>
+          </div>
+        </div>
+      </div>
+      <!-- Invoice defaults -->
+      <div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant p-lg">
+        <div class="mb-md border-b border-outline-variant pb-sm">
+          <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-primary">tune</span>Invoice Defaults</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Pre-filled on every new invoice — can still be changed per invoice.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-md">
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Default GST %</span>
+            <input name="default_tax_percent" class="sf" type="number" min="0" max="100" step="0.01"></label>
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Payment due in (days)</span>
+            <input name="default_due_days" class="sf" type="number" min="0" max="365" step="1"></label>
+          <label class="flex flex-col gap-xs sm:col-span-4"><span class="font-label-md text-label-md text-on-surface-variant">Default Terms &amp; Conditions</span>
+            <textarea name="default_terms" rows="3" class="sf resize-y"></textarea></label>
+        </div>
+      </div>
+      <div id="billing-actions" class="flex items-center justify-end gap-md">
+        <span id="billing-status" class="font-body-md text-body-md"></span>
+        <button type="submit" class="inline-flex items-center gap-xs px-lg py-sm rounded-lg font-label-md text-label-md font-medium text-on-primary bg-primary hover:bg-primary-container shadow-sm transition-colors">
+          <span class="material-symbols-outlined" style="font-size:18px;">save</span>Save Payment Details</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+</div>
+</main>
+
+<!-- Row actions menu (shared, positioned next to the clicked button) -->
+<div id="row-menu" hidden class="fixed z-50 min-w-[200px] bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg py-xs"></div>
+
+<!-- ============ Invoice editor ============ -->
+<div id="invoice-modal" hidden class="fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/50" data-close-modal></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="inv-modal-title" class="relative mx-auto sm:my-6 max-w-5xl bg-surface-container-lowest sm:rounded-xl shadow-2xl flex flex-col h-full sm:h-[calc(100vh-3rem)]">
+    <div class="flex items-center justify-between gap-md px-lg py-md border-b border-outline-variant shrink-0">
+      <div>
+        <h3 id="inv-modal-title" class="font-headline-md text-headline-md text-on-surface">New Invoice</h3>
+        <p id="inv-modal-sub" class="font-label-md text-label-md text-on-surface-variant">Invoice number is assigned when you save.</p>
+      </div>
+      <button type="button" data-close-modal aria-label="Close" class="p-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">close</span></button>
+    </div>
+
+    <form id="invoice-form" class="flex-1 overflow-y-auto px-lg py-lg flex flex-col gap-lg" autocomplete="off" novalidate>
+      <!-- Client -->
+      <fieldset class="flex flex-col gap-md min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm">
+          <legend class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider flex items-center gap-xs"><span class="material-symbols-outlined text-primary" style="font-size:18px;">person</span>Bill To</legend>
+          <label class="flex flex-col sm:flex-row sm:items-center gap-xs sm:gap-sm min-w-0">
+            <span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Existing client</span>
+            <select id="inv-client-select" class="sf py-1.5 w-full sm:w-auto sm:min-w-[220px] sm:max-w-[320px]"></select>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Name *</span>
+            <input name="client_full_name" class="sf" type="text" required></label>
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Phone *</span>
+            <input name="client_phone" class="sf" type="tel" required></label>
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Email <span class="text-on-surface-variant/70">(to email the invoice)</span></span>
+            <input name="client_email" class="sf" type="email"></label>
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Organisation / Label / Production house</span>
+            <input name="client_organisation" class="sf" type="text"></label>
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Client GSTIN</span>
+            <input name="client_gstin" class="sf uppercase" type="text" maxlength="15"></label>
+          <label class="flex flex-col gap-xs sm:row-span-1"><span class="font-label-md text-label-md text-on-surface-variant">Billing Address</span>
+            <input name="client_address" class="sf" type="text"></label>
+        </div>
+        <p id="inv-client-hint" class="font-label-md text-label-md text-on-surface-variant -mt-xs">A new client will be added to your directory when you save.</p>
+      </fieldset>
+
+      <!-- Project -->
+      <fieldset class="flex flex-col gap-md min-w-0 border-t border-outline-variant pt-lg">
+        <legend class="sr-only">Project</legend>
+        <p class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider flex items-center gap-xs"><span class="material-symbols-outlined text-primary" style="font-size:18px;">album</span>Project &amp; Dates</p>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-md">
+          <label class="flex flex-col gap-xs sm:col-span-2"><span class="font-label-md text-label-md text-on-surface-variant">Project / Song / Film title</span>
+            <input name="project_title" class="sf" type="text" placeholder="e.g. “Monsoon Nights” — single"></label>
+          <label class="flex flex-col gap-xs sm:col-span-2"><span class="font-label-md text-label-md text-on-surface-variant">Session date(s)</span>
+            <input name="session_dates" class="sf" type="text" placeholder="e.g. 12–14 Dec 2026"></label>
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Invoice date *</span>
+            <input name="issue_date" class="sf" type="date" required></label>
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Due date</span>
+            <input name="due_date" class="sf" type="date"></label>
+          <!-- Services multi-select dropdown -->
+          <div class="flex flex-col gap-xs sm:col-span-2">
+            <span class="font-label-md text-label-md text-on-surface-variant" id="services-label">Services *</span>
+            <div class="relative" id="services-dd">
+              <button type="button" id="services-toggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="services-label" class="sf w-full flex items-center justify-between text-left">
+                <span id="services-summary" class="truncate text-on-surface-variant">Select services…</span>
+                <span class="material-symbols-outlined text-on-surface-variant" style="font-size:20px;">expand_more</span>
+              </button>
+              <div id="services-menu" hidden class="absolute z-30 mt-xs w-full bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg p-xs"></div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Line items -->
+      <fieldset class="flex flex-col gap-sm min-w-0 border-t border-outline-variant pt-lg">
+        <legend class="sr-only">Line items</legend>
+        <div class="flex items-center justify-between">
+          <p class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider flex items-center gap-xs"><span class="material-symbols-outlined text-primary" style="font-size:18px;">list_alt</span>Line Items</p>
+          <button type="button" id="btn-add-line" class="inline-flex items-center gap-xs px-md py-xs rounded-lg font-label-md text-label-md text-primary border border-primary/40 hover:bg-primary-container/20 transition-colors">
+            <span class="material-symbols-outlined" style="font-size:16px;">add</span>Custom line</button>
+        </div>
+        <div class="hidden md:grid grid-cols-12 gap-sm px-sm font-label-md text-label-md text-on-surface-variant">
+          <span class="col-span-4">Description</span><span class="col-span-1 text-right">Qty</span><span class="col-span-2">Unit</span>
+          <span class="col-span-2 text-right">Rate (₹)</span><span class="col-span-2 text-right">Amount</span><span class="col-span-1"></span>
+        </div>
+        <div id="line-items" class="flex flex-col gap-sm"></div>
+      </fieldset>
+
+      <!-- Notes + totals -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg border-t border-outline-variant pt-lg">
+        <div class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Note to client</span>
+            <textarea name="notes" rows="3" class="sf resize-y" placeholder="e.g. Thank you for recording with us!"></textarea></label>
+          <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Terms &amp; Conditions</span>
+            <textarea name="terms" rows="4" class="sf resize-y"></textarea></label>
+        </div>
+        <div class="bg-surface-container-low rounded-lg border border-outline-variant p-md flex flex-col gap-sm font-body-md text-body-md self-start w-full">
+          <div class="flex justify-between"><span class="text-on-surface-variant">Subtotal</span><span id="t-subtotal" class="font-medium">₹0.00</span></div>
+          <div class="flex justify-between items-center gap-sm"><label for="f-discount" class="text-on-surface-variant">Discount (₹)</label>
+            <input id="f-discount" name="discount" type="number" min="0" step="0.01" placeholder="0" class="sf w-32 text-right py-1"></div>
+          <div class="flex justify-between items-center gap-sm"><label for="f-tax" class="text-on-surface-variant">GST %</label>
+            <input id="f-tax" name="tax_percent" type="number" min="0" max="100" step="0.01" placeholder="0" class="sf w-32 text-right py-1"></div>
+          <div class="flex justify-between"><span class="text-on-surface-variant">GST amount</span><span id="t-tax">₹0.00</span></div>
+          <div class="flex justify-between border-t border-outline-variant pt-sm font-headline-md text-[18px]"><span>Total</span><span id="t-total" class="font-semibold">₹0.00</span></div>
+          <div class="flex justify-between items-center gap-sm"><label for="f-paid" class="text-on-surface-variant">Advance / amount received (₹)</label>
+            <input id="f-paid" name="amount_paid" type="number" min="0" step="0.01" placeholder="0" class="sf w-32 text-right py-1"></div>
+          <div class="flex justify-between rounded-md bg-primary/5 px-sm py-xs"><span class="font-medium">Balance due</span><span id="t-balance" class="font-semibold text-primary">₹0.00</span></div>
+          <p id="t-words" class="font-label-md text-label-md text-on-surface-variant italic"></p>
+        </div>
+      </div>
+
+      <!-- Payment details preview -->
+      <div class="border-t border-outline-variant pt-lg">
+        <p class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider flex items-center gap-xs mb-sm"><span class="material-symbols-outlined text-primary" style="font-size:18px;">account_balance</span>Payment details on this invoice</p>
+        <div id="bank-preview" class="rounded-lg border border-dashed border-outline-variant p-md font-body-md text-body-md text-on-surface-variant"></div>
+      </div>
+
+      <div id="inv-form-error" hidden class="px-md py-sm rounded-lg bg-error-container text-on-error-container font-body-md text-body-md"></div>
+    </form>
+
+    <div class="flex flex-wrap items-center justify-end gap-sm px-lg py-md border-t border-outline-variant bg-surface-bright shrink-0 sm:rounded-b-xl">
+      <button type="button" data-close-modal class="hidden sm:inline-flex px-md py-sm rounded-lg font-label-md text-label-md font-medium text-on-surface-variant border border-outline-variant hover:bg-surface-container-high transition-colors">Cancel</button>
+      <button type="button" data-save="draft" class="inline-flex items-center gap-xs px-md py-sm rounded-lg font-label-md text-label-md font-medium text-primary border border-primary/40 hover:bg-primary-container/20 transition-colors">
+        <span class="material-symbols-outlined" style="font-size:18px;">save</span><span data-save-label>Save draft</span></button>
+      <button type="button" data-save="download" class="inline-flex items-center gap-xs px-md py-sm rounded-lg font-label-md text-label-md font-medium text-primary border border-primary/40 hover:bg-primary-container/20 transition-colors">
+        <span class="material-symbols-outlined" style="font-size:18px;">download</span><span class="hidden sm:inline">Save &amp; download&nbsp;</span>PDF</button>
+      <button type="button" data-save="email" class="inline-flex items-center gap-xs px-md py-sm rounded-lg font-label-md text-label-md font-medium text-on-primary bg-primary hover:bg-primary-container shadow-sm transition-colors">
+        <span class="material-symbols-outlined" style="font-size:18px;">send</span><span class="hidden sm:inline">Save &amp;&nbsp;</span>Email<span class="hidden sm:inline">&nbsp;client</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Client editor ============ -->
+<div id="client-modal" hidden class="fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/50" data-close-modal></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="client-modal-title" class="relative mx-auto mt-0 sm:mt-16 max-w-2xl bg-surface-container-lowest sm:rounded-xl shadow-2xl">
+    <form id="client-form" autocomplete="off">
+      <div class="flex items-center justify-between px-lg py-md border-b border-outline-variant">
+        <h3 id="client-modal-title" class="font-headline-md text-headline-md text-on-surface">New Client</h3>
+        <button type="button" data-close-modal aria-label="Close" class="p-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="p-lg grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Name *</span><input name="full_name" required class="sf" type="text"></label>
+        <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Phone *</span><input name="phone" required class="sf" type="tel"></label>
+        <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Email</span><input name="email" class="sf" type="email"></label>
+        <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">Organisation</span><input name="organisation" class="sf" type="text"></label>
+        <label class="flex flex-col gap-xs sm:col-span-2"><span class="font-label-md text-label-md text-on-surface-variant">Billing Address</span><input name="address" class="sf" type="text"></label>
+        <label class="flex flex-col gap-xs"><span class="font-label-md text-label-md text-on-surface-variant">GSTIN</span><input name="gstin" class="sf uppercase" type="text" maxlength="15"></label>
+        <label class="flex flex-col gap-xs sm:col-span-2"><span class="font-label-md text-label-md text-on-surface-variant">Internal notes (not printed)</span><textarea name="notes" rows="2" class="sf resize-y"></textarea></label>
+        <div id="client-form-error" hidden class="sm:col-span-2 px-md py-sm rounded-lg bg-error-container text-on-error-container font-body-md text-body-md"></div>
+      </div>
+      <div class="flex justify-end gap-sm px-lg py-md border-t border-outline-variant bg-surface-bright sm:rounded-b-xl">
+        <button type="button" data-close-modal class="px-md py-sm rounded-lg font-label-md text-label-md font-medium text-on-surface-variant border border-outline-variant hover:bg-surface-container-high transition-colors">Cancel</button>
+        <button type="submit" class="inline-flex items-center gap-xs px-lg py-sm rounded-lg font-label-md text-label-md font-medium text-on-primary bg-primary hover:bg-primary-container shadow-sm transition-colors">
+          <span class="material-symbols-outlined" style="font-size:18px;">save</span>Save Client</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ Small dialog (email / payment) ============ -->
+<div id="small-modal" hidden class="fixed inset-0 z-[60]">
+  <div class="absolute inset-0 bg-black/50" data-close-modal></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="small-modal-title" class="relative mx-auto mt-24 max-w-md bg-surface-container-lowest rounded-xl shadow-2xl mx-4 sm:mx-auto">
+    <form id="small-form">
+      <div class="px-lg py-md border-b border-outline-variant">
+        <h3 id="small-modal-title" class="font-headline-md text-headline-md text-on-surface"></h3>
+      </div>
+      <div id="small-modal-body" class="p-lg flex flex-col gap-md font-body-md text-body-md"></div>
+      <div class="flex justify-end gap-sm px-lg py-md border-t border-outline-variant bg-surface-bright rounded-b-xl">
+        <button type="button" data-close-modal class="px-md py-sm rounded-lg font-label-md text-label-md font-medium text-on-surface-variant border border-outline-variant hover:bg-surface-container-high transition-colors">Cancel</button>
+        <button type="submit" id="small-modal-confirm" class="inline-flex items-center gap-xs px-lg py-sm rounded-lg font-label-md text-label-md font-medium text-on-primary bg-primary hover:bg-primary-container shadow-sm transition-colors"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js" data-guard></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/vendor/jspdf.umd.min.js"></script>
+<script src="../assets/js/pages/studio.js"></script>
+</body></html>

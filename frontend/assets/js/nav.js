@@ -2,24 +2,42 @@
 // and highlights the active link. The auth guard lives in auth.js (loaded first).
 
 (function () {
-  const LINKS = [
-    { href: 'dashboard.html',     icon: 'group',         label: 'Students' },
-    { href: 'invoices.html',      icon: 'receipt_long',  label: 'Invoices' },
-    { href: 'courses.html',       icon: 'queue_music',   label: 'Courses' },
-    { href: 'notifications.html', icon: 'notifications', label: 'Notifications' },
-    { href: 'settings.html',      icon: 'settings',      label: 'Settings' },
+  // Sidebar is grouped: academy pages, then the separate studio-billing area,
+  // then account-level pages (no heading).
+  const SECTIONS = [
+    { title: 'Academy', links: [
+      { href: 'dashboard.html',     icon: 'group',         label: 'Students' },
+      { href: 'invoices.html',      icon: 'receipt_long',  label: 'Invoices' },
+      { href: 'courses.html',       icon: 'queue_music',   label: 'Courses' },
+    ] },
+    { title: 'Studio', links: [
+      { href: 'studio.html',        icon: 'mic',           label: 'Studio Clients' },
+    ] },
+    { title: null, links: [
+      { href: 'notifications.html', icon: 'notifications', label: 'Notifications' },
+      { href: 'settings.html',      icon: 'settings',      label: 'Settings' },
+    ] },
   ];
 
   const baseLink =
     'flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium ' +
     'hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150';
 
-  function navItems() {
-    return LINKS.map((l) => `
+  function linkHtml(l) {
+    return `
       <a data-nav-link class="${baseLink}" href="${l.href}">
         <span class="material-symbols-outlined">${l.icon}</span>
         <span class="font-body-md text-body-md">${l.label}</span>
-      </a>`).join('');
+      </a>`;
+  }
+
+  function navItems() {
+    return SECTIONS.map((sec, i) => {
+      const heading = sec.title
+        ? `<p class="px-md ${i ? 'pt-sm' : ''} font-label-md text-label-md uppercase tracking-wider text-on-surface-variant/70">${sec.title}</p>`
+        : `<div class="mx-md my-xs border-t border-outline-variant/60"></div>`;
+      return heading + sec.links.map(linkHtml).join('');
+    }).join('');
   }
 
   function markup() {
@@ -30,9 +48,9 @@
           <h1 class="text-headline-md font-bold">
             <span style="font-family:'Playfair Display',serif;font-weight:400;" class="text-primary">SEVEN STONES</span><span style="font-family:'Lato',sans-serif;font-weight:400;" class="text-primary"> Studio</span>
           </h1>
-          <p class="font-label-md text-label-md text-on-surface-variant mt-xs">Academy Management</p>
+          <p class="font-label-md text-label-md text-on-surface-variant mt-xs">Academy &amp; Studio</p>
         </div>
-        <div class="flex flex-col gap-sm flex-grow">
+        <div class="flex flex-col gap-sm flex-grow overflow-y-auto min-h-0">
           ${navItems()}
           <a data-logout href="#" class="${baseLink} mt-4">
             <span class="material-symbols-outlined">logout</span>
@@ -65,7 +83,7 @@
             <span class="material-symbols-outlined text-on-surface-variant" style="font-size:24px;line-height:1;">close</span>
           </button>
         </div>
-        <p class="px-4 pt-3 pb-1 font-label-md text-label-md text-on-surface-variant">Academy Management</p>
+        <p class="px-4 pt-3 pb-1 font-label-md text-label-md text-on-surface-variant">Academy &amp; Studio</p>
         <!-- Drawer nav links -->
         <nav class="flex flex-col gap-sm flex-grow overflow-y-auto px-3 py-2">
           ${navItems()}

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "db:setup": "node scripts/run-sql.js db/schema.sql && node db/seed.js",
+    "db:setup": "node scripts/run-sql.js db/schema.sql && node scripts/run-sql.js db/studio.sql && node db/seed.js",
     "db:reset": "node scripts/run-sql.js db/reset.sql && npm run db:setup",
     "create-admin": "node scripts/create-admin.js",
     "db:migrate-courses": "node scripts/migrate-courses.js",
@@ -14,7 +14,8 @@
     "db:migrate-emi": "node scripts/migrate-add-emi.js",
     "db:migrate-emi-invoices": "node scripts/migrate-emi-invoices.js",
     "db:migrate-variable-emi": "node scripts/migrate-variable-emi.js",
-    "db:migrate-theme": "node scripts/migrate-add-theme.js"
+    "db:migrate-theme": "node scripts/migrate-add-theme.js",
+    "db:migrate-studio": "node scripts/run-sql.js db/studio.sql"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

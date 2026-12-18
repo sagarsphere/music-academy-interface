@@ -50,8 +50,9 @@ The server starts at `http://localhost:3000`. Visiting the root URL serves the s
 |---|---|
 | `npm run dev` | Run with nodemon |
 | `npm start` | Run once |
-| `npm run db:setup` | Apply schema + seed |
+| `npm run db:setup` | Apply schema (academy + studio) + seed |
 | `npm run db:reset` | Drop tables + re-apply schema + seed |
+| `npm run db:migrate-studio` | Add the Studio Clients tables to an existing database (safe to re-run) |
 | `npm run create-admin -- <email> "<Full Name>" [phone]` | Create a manager account (prompts for a password) |
 
 ### Creating manager accounts

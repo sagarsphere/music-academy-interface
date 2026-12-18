@@ -11,6 +11,7 @@ const coursesRoutes = require('./routes/courses');
 const invoicesRoutes = require('./routes/invoices');
 const notificationsRoutes = require('./routes/notifications');
 const settingsRoutes = require('./routes/settings');
+const studioRoutes = require('./routes/studio');
 
 const app = express();
 
@@ -31,6 +32,7 @@ app.use('/api/courses', coursesRoutes);
 app.use('/api/invoices', invoicesRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/studio', studioRoutes);
 
 // Serve frontend (same origin → no CORS).
 const frontendDir = path.resolve(__dirname, '..', '..', 'frontend');

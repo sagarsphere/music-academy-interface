@@ -2,6 +2,29 @@
 
 All notable changes to the Music Academy Student Registry project.
 
+## 2026-12-18 — Studio Clients & invoicing
+
+### Added
+- **Studio** section in the sidebar (separate from Academy) with a new `studio.html` page:
+  - **Invoices** tab: draft / edit / duplicate client invoices; download PDF; email to the client
+    with an optional personal message; record part-payments or advances; mark sent / paid;
+    cancel or restore; delete drafts. Statuses: Draft, Unpaid, Part paid, Overdue, Paid, Cancelled.
+  - **Invoice editor**: client details (Name, Phone, Email, Organisation, Address, GSTIN) with an
+    "Existing client" picker and duplicate-client detection by phone/name; project title, session
+    dates, invoice/due dates; a **Services** multi-select dropdown (Recording, Editing, Music
+    Production, Mixing, Film Editing/Mixing) where ticking a service adds a line item; custom lines;
+    qty × unit × rate; discount, GST %, advance received, balance due and amount in words.
+  - **Clients** tab: client directory with billed / outstanding totals and quick "Invoice" action.
+  - **Payment Details** tab: bank account (holder, bank, A/C no., IFSC, branch, type, UPI),
+    studio business details and invoice defaults. **Editable by admins only** (enforced by the API);
+    other managers see it read-only.
+- Client invoice PDF: studio header, From / Bill To / Project blocks, paginated line-item table,
+  totals, amount in words, PAID/CANCELLED stamp, notes & terms, and the bank details box at the
+  bottom of the last page.
+- API: `/api/studio/settings`, `/api/studio/clients`, `/api/studio/invoices` (+ `/payments`, `/email`).
+- DB: `studio_settings`, `studio_clients`, `studio_invoices` in `db/studio.sql`;
+  `npm run db:migrate-studio` for existing databases.
+
 ## 2026-05-27 — Frontend flaw fixes
 
 ### Added
